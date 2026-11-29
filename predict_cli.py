@@ -17,7 +17,89 @@ if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
         pass
 
 
+def run_liver_cli():
+    from models.liver_disease_model import predict_liver_disease, BENCHMARK_PROFILES
+    print("\n" + "=" * 70)
+    print("  🫀 HEPATOAI 360° — CLINICAL LIVER DISEASE & BIOMARKER INFERENCE CLI")
+    print("=" * 70)
+
+    # Check for preset name
+    preset_choice = "healthy_donor"
+    for arg in sys.argv[1:]:
+        arg_clean = arg.lower().replace("-", "_").replace("--", "")
+        for p in BENCHMARK_PROFILES:
+            if arg_clean in p["id"] or arg_clean in p["category"]:
+                preset_choice = p["id"]
+                break
+
+    matched_profile = next((p for p in BENCHMARK_PROFILES if p["id"] == preset_choice), BENCHMARK_PROFILES[0])
+    print(f"  Selected Profile : {matched_profile['name']}")
+    print(f"  Clinical Context : {matched_profile['notes']}")
+    print("-" * 70)
+
+    result = predict_liver_disease(matched_profile["values"])
+    sep = "=" * 70
+    subsep = "-" * 70
+
+    print(f"  Predicted Category : {result['icon']} {result['display_name']} ({result['badge']})")
+    print(f"  Confidence Score   : {result['confidence']}%")
+    print(f"  Severity Ranking   : {result['severity']}")
+    print(f"  Model Employed     : {result['model_used']}")
+    print(subsep)
+
+    print("\n  [+] CLINICAL PATHOPHYSIOLOGY:")
+    print(f"  {result['description']}")
+
+    print(f"\n  [+] DE RITIS ENZYMATIC ASSESSMENT (AST/ALT):")
+    de_ritis = result['biomarkers']['de_ritis']
+    print(f"  • Ratio: {de_ritis['ratio']} — {de_ritis['interpretation']}")
+
+    if result['biomarkers']['flags']:
+        print("\n  [!] ABNORMAL BIOMARKER ALERTS:")
+        for flag in result['biomarkers']['flags']:
+            print(f"  • {flag['marker']:<12}: {flag['value']} [{flag['level']}] - {flag['msg']}")
+    else:
+        print("\n  [+] All transaminases, bilirubin, and synthetic proteins are within normal reference limits.")
+
+    print(f"\n{subsep}")
+    print("  [+] GUT-LIVER-SKIN CROSSOVER & CUTANEOUS STIGMATA:")
+    print(f"  {result['hepato_dermal_crossover']['pathophysiology_bridge']}")
+    print("\n  Observable Cutaneous Stigmata:")
+    for stig in result['hepato_dermal_crossover']['cutaneous_stigmata']:
+        print(f"   * {stig['sign']:<32} : {stig['detail']}")
+
+    print("\n  Dermatological Drug Safety Profile:")
+    for drug, note in result['hepato_dermal_crossover']['dermatology_rx_safety'].items():
+        print(f"   * {drug.title():<25} : {note}")
+
+    print(f"\n{subsep}")
+    print("  [+] TARGETED HEPATIC CELLULAR NUTRITION PROTOCOL:")
+    diet = result['hepatic_diet']
+    print(f"  Philosophy : {diet['philosophy']}")
+    print(f"  Rationale  : {diet['rationale']}\n")
+    print("  Therapeutic Superfoods:")
+    for sf in diet['superfoods']:
+        print(f"   * {sf['icon']} {sf['name']} ({sf['nutrient']}):")
+        print(f"     Action  : {sf['cellular_action']}")
+        print(f"     Sources : {sf['sources']}")
+
+    print(f"\n{subsep}")
+    print("  [+] TOP PATHOLOGY DIFFERENTIALS:")
+    for i, (cat, prob) in enumerate(result['probabilities'].items(), 1):
+        bar_len = int(prob / 4)
+        bar = '#' * bar_len
+        print(f"  {i}. {cat:<24} {prob:5.1f}% [{bar:<25}]")
+
+    print(f"\n  [!] Disclaimer: HepatoAI 360 is an AI decision-support tool. Always corroborate with ultrasound, fibroscan, and certified hepatologist consultation.\n")
+    print(sep + "\n")
+
+
 def main():
+    if any(arg.startswith('--liver') or arg.startswith('-liver') for arg in sys.argv):
+        run_liver_cli()
+        return
+
+
     image_path = None
     model_path = None
 
@@ -27,7 +109,7 @@ def main():
             model_path = sys.argv[idx + 1]
 
     # Find positional arg (image path)
-    positional = [a for i, a in enumerate(sys.argv[1:], 1) if a != '--model' and sys.argv[i-1] != '--model']
+    positional = [a for i, a in enumerate(sys.argv[1:], 1) if a != '--model' and sys.argv[i-1] != '--model' and not a.startswith('--')]
     if positional:
         image_path = positional[0]
 

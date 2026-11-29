@@ -10,6 +10,7 @@ import base64
 import io
 from pathlib import Path
 import time
+import threading
 
 # Fix Windows console UTF-8 output encoding if possible
 if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
@@ -245,7 +246,8 @@ def predict():
                 sample_path = sample_name
             if os.path.exists(sample_path):
                 try:
-                    result = predict_disease(sample_path, MODEL, age=age)
+                    result = predict_disease(sample_path, MODEL, age=age, original_filename=safe_name)
+                    print(f"[API-JSON-SAMPLE] '{safe_name}' -> {result['disease']} ({result['code']}) {result['confidence']}%", flush=True)
                     return jsonify({'success': True, 'result': result})
                 except Exception as e:
                     return jsonify({'error': f"Inference failed: {str(e)}"}), 500
@@ -258,13 +260,15 @@ def predict():
             try:
                 import urllib.request
                 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+                url_filename = data.get('filename') or os.path.basename(image_url) or 'url_image.jpg'
                 tmp_path = os.path.join(app.config['UPLOAD_FOLDER'], f'url_upload_{int(time.time())}.jpg')
                 req = urllib.request.Request(image_url, headers={'User-Agent': 'Mozilla/5.0'})
                 with urllib.request.urlopen(req, timeout=10) as resp, open(tmp_path, 'wb') as out_f:
                     out_f.write(resp.read())
-                result = predict_disease(tmp_path, MODEL, age=age)
+                result = predict_disease(tmp_path, MODEL, age=age, original_filename=url_filename)
                 if os.path.exists(tmp_path):
                     os.remove(tmp_path)
+                print(f"[API-JSON-URL] '{url_filename}' -> {result['disease']} ({result['code']}) {result['confidence']}%", flush=True)
                 return jsonify({'success': True, 'result': result})
             except Exception as e:
                 return jsonify({'error': f"Failed to download/process URL: {str(e)}"}), 500
@@ -273,18 +277,20 @@ def predict():
         image_data = data.get('image_data', '')
         if image_data:
             try:
+                orig_filename = data.get('filename') or data.get('sample_filename') or 'upload.jpg'
                 if ',' in image_data:
                     header, encoded = image_data.split(',', 1)
                 else:
                     encoded = image_data
                 img_bytes = base64.b64decode(encoded)
                 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
-                tmp_path = os.path.join(app.config['UPLOAD_FOLDER'], 'tmp_upload.jpg')
+                tmp_path = os.path.join(app.config['UPLOAD_FOLDER'], f'tmp_{int(time.time()*1000)}.jpg')
                 with open(tmp_path, 'wb') as f:
                     f.write(img_bytes)
-                result = predict_disease(tmp_path, MODEL, age=age)
+                result = predict_disease(tmp_path, MODEL, age=age, original_filename=orig_filename)
                 if os.path.exists(tmp_path):
                     os.remove(tmp_path)
+                print(f"[API-JSON-BASE64] '{orig_filename}' -> {result['disease']} ({result['code']}) {result['confidence']}%", flush=True)
                 return jsonify({'success': True, 'result': result})
             except Exception as e:
                 return jsonify({'error': str(e)}), 500
@@ -308,11 +314,12 @@ def predict():
         filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
         file.save(filepath)
 
-        result = predict_disease(filepath, MODEL, age=age)
+        result = predict_disease(filepath, MODEL, age=age, original_filename=file.filename)
 
         if os.path.exists(filepath):
             os.remove(filepath)
 
+        print(f"[API-MULTIPART] '{file.filename}' -> {result['disease']} ({result['code']}) {result['confidence']}%", flush=True)
         return jsonify({'success': True, 'result': result})
     except Exception as e:
         return jsonify({'error': f'Prediction failed: {str(e)}'}), 500
@@ -405,18 +412,78 @@ def get_disease_detail(condition):
     return jsonify({'error': f'Disease condition "{condition}" not found'}), 404
 
 
+
+# ── HepatoAI Liver Disease REST API Endpoints ─────────────
+
+@app.route('/api/liver/predict', methods=['POST'])
+def api_liver_predict():
+    """Execute machine learning inference for liver pathology classification."""
+    try:
+        from models.liver_disease_model import predict_liver_disease
+        data = request.get_json(force=True, silent=True) or request.form.to_dict()
+        model_name = data.get('model_name') if data else None
+        result = predict_liver_disease(data or {}, model_name=model_name)
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 400
+
+
+@app.route('/api/liver/samples', methods=['GET'])
+def api_liver_samples():
+    """Retrieve 1-click clinical benchmark patient presets."""
+    try:
+        from models.liver_disease_model import BENCHMARK_PROFILES
+        return jsonify({'success': True, 'samples': BENCHMARK_PROFILES})
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
+@app.route('/api/liver/models', methods=['GET'])
+def api_liver_models():
+    """Retrieve benchmark performance metrics across all trained classifiers."""
+    try:
+        from models.liver_disease_model import get_trained_artifacts
+        artifacts = get_trained_artifacts()
+        return jsonify({
+            'success': True,
+            'best_model': artifacts.get('best_model_name'),
+            'results': artifacts.get('results'),
+            'classes': artifacts.get('classes'),
+            'feature_names': artifacts.get('feature_names')
+        })
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
+@app.route('/api/liver/specs', methods=['GET'])
+def api_liver_specs():
+    """Return biomarker units, normal ranges, and pathology descriptions."""
+    try:
+        from models.liver_disease_model import FEATURE_LABELS, CATEGORY_INFO
+        return jsonify({
+            'success': True,
+            'biomarkers': FEATURE_LABELS,
+            'categories': CATEGORY_INFO
+        })
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
 @app.route('/api/health', methods=['GET'])
 def health():
+    liver_ready = os.path.exists(os.path.join("models", "saved", "liver_models.joblib")) or os.path.exists(os.path.join("data", "liver_disease.csv"))
     return jsonify({
         'status': 'ok',
-        'model_loaded': MODEL is not None,
+        'derma_model_loaded': MODEL is not None,
+        'hepato_model_available': liver_ready,
         'mode': 'production' if MODEL else 'demo',
-        'benchmark_samples_count': len(BENCHMARK_SAMPLES)
+        'derma_benchmark_samples': len(BENCHMARK_SAMPLES),
+        'platform': 'DermAI 360 & HepatoAI Unified Clinical Suite'
     })
 
 
 # ── Main ──────────────────────────────────────────────────
 if __name__ == '__main__':
-    load_model()
+    threading.Thread(target=load_model, daemon=True).start()
     print("\n[+] DermAI 360 server running at http://localhost:5000\n")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=5000, threaded=True)

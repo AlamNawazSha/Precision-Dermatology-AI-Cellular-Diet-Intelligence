@@ -1,0 +1,103 @@
+{
+  "classes": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc",
+    "acne",
+    "ecz",
+    "psor",
+    "vit",
+    "ros"
+  ],
+  "num_classes": 12,
+  "backbone": "mobilenetv3",
+  "class_info": {
+    "akiec": {
+      "name": "Actinic Keratosis",
+      "severity": "High",
+      "color": "#FF6B35"
+    },
+    "bcc": {
+      "name": "Basal Cell Carcinoma",
+      "severity": "High",
+      "color": "#FF3366"
+    },
+    "bkl": {
+      "name": "Benign Keratosis",
+      "severity": "Low",
+      "color": "#4ECDC4"
+    },
+    "df": {
+      "name": "Dermatofibroma",
+      "severity": "Low",
+      "color": "#45B7D1"
+    },
+    "mel": {
+      "name": "Melanoma",
+      "severity": "Critical",
+      "color": "#C0392B"
+    },
+    "nv": {
+      "name": "Melanocytic Nevi",
+      "severity": "Low",
+      "color": "#27AE60"
+    },
+    "vasc": {
+      "name": "Vascular Lesions",
+      "severity": "Medium",
+      "color": "#8E44AD"
+    },
+    "acne": {
+      "name": "Acne Vulgaris",
+      "severity": "Medium",
+      "color": "#E74C3C"
+    },
+    "ecz": {
+      "name": "Atopic Dermatitis (Eczema)",
+      "severity": "Medium",
+      "color": "#F39C12"
+    },
+    "psor": {
+      "name": "Plaque Psoriasis",
+      "severity": "Medium",
+      "color": "#9B59B6"
+    },
+    "vit": {
+      "name": "Vitiligo",
+      "severity": "Medium",
+      "color": "#1ABC9C"
+    },
+    "ros": {
+      "name": "Rosacea",
+      "severity": "Medium",
+      "color": "#E91E63"
+    }
+  },
+  "config": {
+    "data_dir": "data/HAM10000",
+    "model_save_path": "models/saved/skin_model.keras",
+    "metadata_save_path": "models/saved/metadata.json",
+    "backbone": "mobilenetv3",
+    "batch_size": 32,
+    "image_size": [
+      224,
+      224
+    ],
+    "epochs": 1,
+    "fine_tune_epochs": 1,
+    "learning_rate": 0.0001,
+    "fine_tune_lr": 1e-05,
+    "val_split": 0.2,
+    "test_split": 0.1,
+    "seed": 42
+  },
+  "input_shape": [
+    224,
+    224,
+    3
+  ]
+}

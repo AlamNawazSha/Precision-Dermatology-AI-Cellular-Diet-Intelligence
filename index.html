@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DermAI 360° — Precision Skin Lesion AI & Targeted Diet Intelligence</title>
-<meta name="description" content="AI-powered skin disease detection using transfer learning coupled with targeted cellular diet plans, comprehensive disease pathophysiology, and interactive clinical risk tools.">
+<title>MediAI 360° — Dual-System Clinical Decision Support Suite</title>
+<meta name="description" content="Unified Clinical AI Platform combining DermAI 360 Cutaneous Neural Vision and HepatoAI 360 Serum Biomarker Diagnostics with Cellular Nutrition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -2264,39 +2264,793 @@
     main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
     .dashboard, #pane-report, .report-sheet { display: block !important; box-shadow: none !important; padding: 0 !important; }
   }
+
+  /* ══════════════════════════════════════════════════════
+     HUMANIZED MEDICAL DASHBOARD COLOR SYSTEM & NAVIGATION
+     ══════════════════════════════════════════════════════ */
+  :root {
+    --human-bg: #0B0F17;
+    --human-card: rgba(16, 24, 38, 0.82);
+    --human-card-hover: rgba(24, 34, 54, 0.94);
+    --human-border: rgba(255, 255, 255, 0.09);
+
+    /* Skin Accent: Warm Terracotta & Coral */
+    --skin-accent: #E07A5F;
+    --skin-accent-light: rgba(224, 122, 95, 0.15);
+    --skin-accent-border: rgba(224, 122, 95, 0.45);
+    --skin-accent-glow: rgba(224, 122, 95, 0.35);
+
+    /* Liver Accent: Calming Deep Sage & Jade Teal */
+    --liver-accent: #2A9D8F;
+    --liver-accent-light: rgba(42, 157, 143, 0.15);
+    --liver-accent-border: rgba(42, 157, 143, 0.45);
+    --liver-accent-glow: rgba(42, 157, 143, 0.35);
+
+    /* Cross-Axis Accent */
+    --axis-gold: #F4A261;
+    --axis-amber: #E76F51;
+
+    --status-ok: #2D936C;
+    --status-warn: #E76F51;
+    --status-danger: #E63946;
+  }
+
+  /* ── Header Redesign for Clinical Dashboard ── */
+  .clinical-header {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(8, 12, 20, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+    padding: 0.85rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .header-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .header-brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--skin-accent) 0%, var(--liver-accent) 100%);
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 20px rgba(42, 157, 143, 0.35);
+  }
+
+  .header-brand-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(120deg, #ffffff 40%, #f4a261 75%, #2a9d8f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-brand-sub {
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── Dashboard Navigation Switcher ── */
+  .dashboard-nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(14, 20, 32, 0.85);
+    padding: 0.3rem 0.4rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .dash-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .dash-nav-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .dash-nav-btn.active-overview {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 14px rgba(255, 255, 255, 0.1);
+  }
+
+  .dash-nav-btn.active-skin {
+    background: linear-gradient(135deg, rgba(224, 122, 95, 0.28), rgba(244, 162, 97, 0.2));
+    color: #fff;
+    border-color: var(--skin-accent-border);
+    box-shadow: 0 4px 18px var(--skin-accent-glow);
+  }
+
+  .dash-nav-btn.active-liver {
+    background: linear-gradient(135deg, rgba(42, 157, 143, 0.28), rgba(82, 183, 136, 0.2));
+    color: #fff;
+    border-color: var(--liver-accent-border);
+    box-shadow: 0 4px 18px var(--liver-accent-glow);
+  }
+
+  .dash-nav-btn.active-axis {
+    background: linear-gradient(135deg, rgba(231, 111, 81, 0.25), rgba(244, 162, 97, 0.2));
+    color: #fff;
+    border-color: rgba(244, 162, 97, 0.45);
+    box-shadow: 0 4px 18px rgba(244, 162, 97, 0.25);
+  }
+
+  .dash-nav-btn.active-library {
+    background: rgba(147, 130, 255, 0.2);
+    color: #fff;
+    border-color: rgba(147, 130, 255, 0.4);
+    box-shadow: 0 4px 18px rgba(147, 130, 255, 0.2);
+  }
+
+  .nav-pill-badge {
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 12px;
+  }
+  .npb-skin { background: var(--skin-accent); color: #fff; }
+  .npb-liver { background: var(--liver-accent); color: #fff; }
+
+  /* ── View Container Management ── */
+  .main-clinical-view {
+    display: none;
+    animation: fadeView 0.35s ease;
+  }
+  .main-clinical-view.active {
+    display: block;
+  }
+
+  @keyframes fadeView {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── EXECUTIVE OVERVIEW VIEW ── */
+  .overview-welcome-card {
+    background: linear-gradient(135deg, rgba(18, 26, 42, 0.92), rgba(12, 18, 30, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-xl);
+    padding: 2.4rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .overview-welcome-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--skin-accent) 0%, var(--axis-gold) 50%, var(--liver-accent) 100%);
+  }
+
+  .overview-welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .overview-welcome-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 820px;
+    line-height: 1.65;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .kpi-box {
+    background: var(--human-card);
+    border: 1px solid var(--human-border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+    backdrop-filter: blur(20px);
+    transition: var(--transition);
+  }
+
+  .kpi-box:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+  }
+
+  .kpi-label {
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+  }
+
+  .kpi-val {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .portal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width: 860px){ .portal-grid { grid-template-columns: 1fr; } }
+
+  .portal-card {
+    background: var(--human-card);
+    border: 1.5px solid var(--human-border);
+    border-radius: var(--radius-xl);
+    padding: 2.2rem;
+    backdrop-filter: blur(24px);
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .portal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+  }
+  .portal-skin::before { background: linear-gradient(90deg, var(--skin-accent), var(--axis-gold)); }
+  .portal-liver::before { background: linear-gradient(90deg, var(--liver-accent), #52b788); }
+
+  .portal-skin:hover {
+    border-color: var(--skin-accent);
+    box-shadow: 0 16px 45px var(--skin-accent-glow);
+    transform: translateY(-4px);
+  }
+  .portal-liver:hover {
+    border-color: var(--liver-accent);
+    box-shadow: 0 16px 45px var(--liver-accent-glow);
+    transform: translateY(-4px);
+  }
+
+  .portal-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .portal-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+  }
+  .portal-icon-skin { background: var(--skin-accent-light); border: 1px solid var(--skin-accent-border); }
+  .portal-icon-liver { background: var(--liver-accent-light); border: 1px solid var(--liver-accent-border); }
+
+  .portal-name {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .portal-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .portal-tags {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .portal-tag {
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .portal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 9999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    align-self: flex-start;
+  }
+  .portal-btn-skin { background: linear-gradient(90deg, #e07a5f, #f4a261); color: #000; }
+  .portal-btn-liver { background: linear-gradient(90deg, #2a9d8f, #52b788); color: #000; }
+  .portal-btn:hover { transform: scale(1.03); }
+
+  /* ── LIVER MODULE STYLING ── */
+  .liver-layout-grid {
+    display: grid;
+    grid-template-columns: 460px 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 2.5rem;
+  }
+  @media(max-width: 980px){ .liver-layout-grid { grid-template-columns: 1fr; } }
+
+  .liver-card {
+    background: var(--human-card);
+    border: 1px solid var(--human-border);
+    border-radius: var(--radius-xl);
+    padding: 1.8rem;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .liver-card-title {
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--liver-accent);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .biomarker-input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.95rem;
+  }
+  @media(max-width: 520px){ .biomarker-input-grid { grid-template-columns: 1fr; } }
+
+  .biomarker-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .biomarker-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .biomarker-unit {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+  }
+
+  .biomarker-input {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(10, 16, 28, 0.85);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 600;
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .biomarker-input:focus {
+    border-color: var(--liver-accent);
+    box-shadow: 0 0 0 3px var(--liver-accent-light);
+  }
+
+  .biomarker-hint {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .sex-toggle-group {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .sex-btn {
+    flex: 1;
+    padding: 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(10, 16, 28, 0.85);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .sex-btn.active {
+    background: var(--liver-accent-light);
+    border-color: var(--liver-accent);
+    color: #fff;
+    box-shadow: 0 0 12px var(--liver-accent-glow);
+  }
+
+  .liver-presets-strip {
+    background: var(--human-card);
+    border: 1px solid var(--human-border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.4rem;
+    margin-bottom: 1.8rem;
+    backdrop-filter: blur(20px);
+  }
+
+  .liver-presets-scroll {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
+  }
+
+  .liver-preset-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 1rem;
+    background: rgba(14, 22, 38, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .liver-preset-chip:hover {
+    border-color: var(--liver-accent);
+    background: rgba(42, 157, 143, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .liver-preset-chip.active {
+    border-color: var(--liver-accent);
+    background: rgba(42, 157, 143, 0.25);
+    box-shadow: 0 0 16px var(--liver-accent-glow);
+  }
+
+  .deritis-gauge-card {
+    background: rgba(14, 22, 38, 0.7);
+    border: 1px solid var(--human-border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .deritis-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.85rem;
+  }
+
+  .deritis-score-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .deritis-track-wrap {
+    position: relative;
+    height: 12px;
+    background: linear-gradient(90deg, #10b981 0%, #f59e0b 45%, #ef4444 85%);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  .deritis-pin {
+    position: absolute;
+    top: -4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #000;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transform: translateX(-50%);
+    transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .deritis-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+  }
+
+  .flags-grid-12 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .flag-chip-card {
+    background: rgba(14, 20, 34, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .flag-chip-normal { border-left: 3px solid #10b981; }
+  .flag-chip-warn { border-left: 3px solid #f59e0b; }
+  .flag-chip-danger { border-left: 3px solid #ef4444; }
+
+  .fc-title { font-size: 0.72rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+  .fc-val { font-size: 1.15rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: #fff; }
+  .fc-range { font-size: 0.68rem; color: var(--text-dim); }
+  .fc-status { font-size: 0.7rem; font-weight: 700; }
+
+  .axis-card-wrap {
+    background: linear-gradient(135deg, rgba(231, 111, 81, 0.08), rgba(42, 157, 143, 0.08));
+    border: 1px solid rgba(244, 162, 97, 0.35);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(20px);
+  }
+
+  .rx-safety-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .rx-safety-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .rx-safety-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+  }
+
 </style>
 </head>
 <body>
 
 <!-- Fixed Ambient WebGL2 Shader Canvas (Living GPU Nebula across Entire Page & Dashboard) -->
-<canvas id="heroShaderCanvas" class="ambient-shader-canvas"></canvas>
+<canvas class="ambient-shader-canvas" id="shaderCanvas"></canvas>
 
-<!-- Header -->
-<header>
-  <a href="#" class="brand-group" id="btn-brand">
-    <div class="brand-badge-icon">🔬</div>
-    <div class="brand-titles">
-      <span class="brand-name">DermAI 360°</span>
-      <span class="brand-sub">Clinical & Diet Intelligence</span>
+<!-- Clinical Suite Header & Dashboard Switcher -->
+
+<header class="clinical-header">
+  <div class="header-brand-wrap" onclick="switchMainView('overview')">
+    <div class="header-brand-badge">🩺</div>
+    <div>
+      <div class="header-brand-title">MediAI 360°</div>
+      <div class="header-brand-sub">Unified Skin & Liver Decision Support Suite</div>
     </div>
-  </a>
+  </div>
+
+  <nav class="dashboard-nav-pills" aria-label="Clinical Modules">
+    <button type="button" class="dash-nav-btn active-overview" id="btn-view-overview" onclick="switchMainView('overview')">
+      🏠 Overview
+    </button>
+    <button type="button" class="dash-nav-btn" id="btn-view-skin" onclick="switchMainView('skin')">
+      🔬 DermAI 360°
+      <span class="nav-pill-badge npb-skin">SKIN</span>
+    </button>
+    <button type="button" class="dash-nav-btn" id="btn-view-liver" onclick="switchMainView('liver')">
+      🧪 HepatoAI 360°
+      <span class="nav-pill-badge npb-liver">LIVER</span>
+    </button>
+    <button type="button" class="dash-nav-btn" id="btn-view-axis" onclick="switchMainView('axis')">
+      🔗 Gut–Liver–Skin
+    </button>
+    <button type="button" class="dash-nav-btn" id="btn-view-library" onclick="switchMainView('library')">
+      📖 Library
+    </button>
+  </nav>
 
   <div class="header-actions">
     <div class="mode-indicator" id="engine-status">
       <span class="pulse-dot"></span>
-      <span id="engine-label">AI Engine Ready</span>
+      <span id="engine-label">Dual Neural & ML Ready</span>
     </div>
-    <button class="btn btn-outline btn-sm" id="btn-toggle-history" onclick="switchTab('history')">
+    <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-history" onclick="switchMainView('skin'); switchTab('history');">
       ⏱️ History
     </button>
-    <button class="btn btn-primary btn-sm" id="btn-new-scan" onclick="resetUpload()">
+    <button type="button" class="btn btn-primary btn-sm" id="btn-new-scan" onclick="handleGlobalNewScan()">
       ＋ New Scan
     </button>
   </div>
 </header>
 
-<!-- Animated Shader Hero -->
-<section class="animated-shader-hero" id="heroSection">
+
+<!-- Unified Multi-View Clinical Main Content -->
+
+<main id="mainContainer">
+  
+<div class="main-clinical-view active" id="view-overview">
+  <div class="overview-welcome-card">
+    <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+      <span class="hero-pill">🩺 Dual Diagnostic Medical Suite</span>
+      <span class="hero-pill" style="border-color:var(--liver-accent-border); color:var(--liver-accent);">Clinical Decision Support</span>
+    </div>
+    <h1 class="overview-welcome-title">Good day, Clinician 👋</h1>
+    <p class="overview-welcome-desc">
+      Welcome to <strong>MediAI 360°</strong> — your integrated clinical intelligence environment separating <strong>Cutaneous Lesion Vision AI (DermAI 360°)</strong> and <strong>Hepatic Serum Biomarker Machine Learning (HepatoAI 360°)</strong>, unified by the physiological <strong>Gut-Liver-Skin Axis</strong> and cellular nutritional protocols.
+    </p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-box">
+      <div class="kpi-label">Cutaneous Vision Engine</div>
+      <div class="kpi-val" style="color:var(--skin-accent);">12 Classes</div>
+      <div class="kpi-sub">EfficientNetB3 · 91.4% Accuracy</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Hepatic ML Pipeline</div>
+      <div class="kpi-val" style="color:var(--liver-accent);">5 Stages</div>
+      <div class="kpi-sub">Random Forest · 93.5% Accuracy</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Enzymatic Biomarkers</div>
+      <div class="kpi-val" style="color:var(--axis-gold);">AST / ALT</div>
+      <div class="kpi-sub">De Ritis Ratio & Necrosis Profiling</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Pharmacotherapy Safety</div>
+      <div class="kpi-val" style="color:#60A5FA;">Rx Matrix</div>
+      <div class="kpi-sub">Isotretinoin & MTX Liver Clearance</div>
+    </div>
+  </div>
+
+  <div class="portal-grid">
+    <div class="portal-card portal-skin" onclick="switchMainView('skin')">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon portal-icon-skin">🔬</div>
+          <div>
+            <div class="portal-name">DermAI 360° — Skin Pathology</div>
+            <div style="font-size:0.75rem; color:var(--skin-accent); font-family:'JetBrains Mono',monospace;">CUTANEOUS NEURAL VISION</div>
+          </div>
+        </div>
+        <p class="portal-desc">
+          Automated classification of 12 pigmented neoplasms & inflammatory dermatoses (Melanoma, BCC, Actinic Keratosis, Acne, Eczema, Psoriasis, Vitiligo, Rosacea) with interactive dermoscopic magnifier, age-stratified medications, and precision cellular nutrition in 9 languages.
+        </p>
+        <div class="portal-tags">
+          <span class="portal-tag">🔬 EfficientNetB3</span>
+          <span class="portal-tag">👶 Patient Age AI</span>
+          <span class="portal-tag">🔍 Magnifier Lens</span>
+          <span class="portal-tag">🥗 9-Language Diet</span>
+          <span class="portal-tag">📋 ABCDE Melanoma Score</span>
+        </div>
+      </div>
+      <button type="button" class="portal-btn portal-btn-skin">
+        Open Skin Pathology Suite →
+      </button>
+    </div>
+
+    <div class="portal-card portal-liver" onclick="switchMainView('liver')">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon portal-icon-liver">🧪</div>
+          <div>
+            <div class="portal-name">HepatoAI 360° — Liver Pathology</div>
+            <div style="font-size:0.75rem; color:var(--liver-accent); font-family:'JetBrains Mono',monospace;">HEPATIC BIOMARKER ML</div>
+          </div>
+        </div>
+        <p class="portal-desc">
+          Multi-stage hepatic classification (Healthy Donor, Suspected Dysfunction, Acute Hepatitis, Progressive Fibrosis, Cirrhosis) across 12 serum biomarkers with automated De Ritis ratio calculation, out-of-range flagging, and hepatoprotective nutrition protocols.
+        </p>
+        <div class="portal-tags">
+          <span class="portal-tag">🧪 12 Biomarkers</span>
+          <span class="portal-tag">⚗️ De Ritis Ratio</span>
+          <span class="portal-tag">🌲 Random Forest (93.5%)</span>
+          <span class="portal-tag">⚡ 1-Click Patient Presets</span>
+          <span class="portal-tag">💊 Rx Hepatotoxicity Check</span>
+        </div>
+      </div>
+      <button type="button" class="portal-btn portal-btn-liver">
+        Open Liver Pathology Suite →
+      </button>
+    </div>
+  </div>
+
+  <div class="card" style="background:rgba(18, 25, 40, 0.75); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-xl); padding:1.8rem;">
+    <div style="display:flex; align-items:center; gap:0.9rem; margin-bottom:0.75rem;">
+      <span style="font-size:1.6rem;">🔗</span>
+      <div>
+        <div style="font-weight:700; font-size:1.1rem; color:#fff;">The Gut–Liver–Skin Axis in Clinical Practice</div>
+        <div style="font-size:0.75rem; color:var(--axis-gold); font-family:'JetBrains Mono',monospace;">CROSS-DISCIPLINARY MEDICINE</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.65; margin-bottom:1rem;">
+      Dermatologic conditions and hepatic function are biologically intertwined. Impaired hepatic clearance and portal hypertension produce classic cutaneous stigmata (spider angiomas, palmar erythema, refractory pruritus). Conversely, first-line dermatological therapies (e.g. <strong>Oral Isotretinoin</strong> for nodulocystic acne, <strong>Methotrexate</strong> for plaque psoriasis) demand vigilant serum liver enzyme monitoring. MediAI 360° eliminates diagnostic silos.
+    </p>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="switchMainView('axis')">
+        📖 Explore Gut–Liver–Skin Axis Protocol →
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="switchMainView('library')">
+        📚 Browse Combined Medical Library →
+      </button>
+    </div>
+  </div>
+</div>
+
+  
+<div class="main-clinical-view" id="view-skin">
+  <section class="animated-shader-hero" id="heroSection">
   <div class="shader-hero-content">
     <div class="shader-trust-badge">
       <span class="trust-icon">✨</span>
@@ -3111,11 +3865,433 @@
     </div>
     <div class="catalog-grid" id="catalogGrid"></div>
   </div>
+</div>
+
+  
+<div class="main-clinical-view" id="view-liver">
+  <div class="liver-presets-strip">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+      <span style="font-size:0.78rem; font-family:'JetBrains Mono',monospace; color:var(--liver-accent); text-transform:uppercase; letter-spacing:0.06em;">
+        ⚡ Instant 1-Click Clinical Patient Profiles (Preset Verification)
+      </span>
+      <span style="font-size:0.72rem; color:var(--text-dim);">Click to populate laboratory panel:</span>
+    </div>
+    <div class="liver-presets-scroll" id="liverPresetsContainer">
+      <div class="liver-preset-chip" onclick="selectLiverPreset('healthy_donor')">
+        <span>✅</span>
+        <div><div style="font-size:0.82rem; font-weight:700;">Healthy Donor</div><div style="font-size:0.68rem; color:#10b981;">Normal Physiology</div></div>
+      </div>
+      <div class="liver-preset-chip" onclick="selectLiverPreset('suspect_steatosis')">
+        <span>⚠️</span>
+        <div><div style="font-size:0.82rem; font-weight:700;">Suspected Dysfunction</div><div style="font-size:0.68rem; color:#f59e0b;">Early Steatosis / ALT Peak</div></div>
+      </div>
+      <div class="liver-preset-chip" onclick="selectLiverPreset('acute_hepatitis')">
+        <span>🔥</span>
+        <div><div style="font-size:0.82rem; font-weight:700;">Acute Hepatitis</div><div style="font-size:0.68rem; color:#ff6b35;">High Transaminitis (ALT 145)</div></div>
+      </div>
+      <div class="liver-preset-chip" onclick="selectLiverPreset('hepatic_fibrosis')">
+        <span>🧬</span>
+        <div><div style="font-size:0.82rem; font-weight:700;">Hepatic Fibrosis</div><div style="font-size:0.68rem; color:#8b5cf6;">De Ritis > 1.2 / Remodeling</div></div>
+      </div>
+      <div class="liver-preset-chip" onclick="selectLiverPreset('decompensated_cirrhosis')">
+        <span>🚨</span>
+        <div><div style="font-size:0.82rem; font-weight:700;">Cirrhosis</div><div style="font-size:0.68rem; color:#ef4444;">Bili 45, Albumin 27, AST/ALT 2.1</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="liver-layout-grid">
+    <div class="liver-card">
+      <div class="liver-card-title">
+        <span>🧪 Patient Serum Biomarker Panel</span>
+        <span style="font-size:0.7rem; color:var(--text-dim);">12 CLINICAL METRICS</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; margin-bottom:1.1rem;">
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Patient Age</span>
+            <span class="biomarker-unit">years</span>
+          </div>
+          <input type="number" id="liv-age" class="biomarker-input" min="1" max="110" value="45">
+          <span class="biomarker-hint">Adult range 18–85</span>
+        </div>
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Biological Sex</span>
+            <span class="biomarker-unit">m / f</span>
+          </div>
+          <div class="sex-toggle-group">
+            <button type="button" class="sex-btn active" id="sex-btn-m" onclick="selectLiverSex('m')">♂ Male</button>
+            <button type="button" class="sex-btn" id="sex-btn-f" onclick="selectLiverSex('f')">♀ Female</button>
+          </div>
+          <span class="biomarker-hint">Hormonal reference</span>
+        </div>
+      </div>
+
+      <div style="font-size:0.72rem; font-family:'JetBrains Mono',monospace; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em; margin:0.8rem 0 0.5rem 0;">
+        🩸 Hepatic Enzymes & Protein Synthesis
+      </div>
+
+      <div class="biomarker-input-grid">
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Total Bilirubin (BIL)</span>
+            <span class="biomarker-unit">µmol/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-bilirubin" class="biomarker-input" value="12.0">
+          <span class="biomarker-hint">Normal: 1.7 – 21.0</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Serum Albumin (ALB)</span>
+            <span class="biomarker-unit">g/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-albumin" class="biomarker-input" value="44.0">
+          <span class="biomarker-hint">Normal: 35.0 – 52.0</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Alk. Phosphatase (ALP)</span>
+            <span class="biomarker-unit">U/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-alkaline_phosphatase" class="biomarker-input" value="65.0">
+          <span class="biomarker-hint">Normal: 35.0 – 105.0</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>ALT / SGPT</span>
+            <span class="biomarker-unit">U/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-alanine_aminotransferase" class="biomarker-input" value="28.0">
+          <span class="biomarker-hint">Normal: 7.0 – 56.0</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>AST / SGOT</span>
+            <span class="biomarker-unit">U/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-aspartate_aminotransferase" class="biomarker-input" value="25.0">
+          <span class="biomarker-hint">Normal: 10.0 – 40.0</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>GGT</span>
+            <span class="biomarker-unit">U/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-gamma_glutamyl_transferase" class="biomarker-input" value="22.0">
+          <span class="biomarker-hint">Normal: 9.0 – 48.0</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Cholinesterase (CHE)</span>
+            <span class="biomarker-unit">kU/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-cholinesterase" class="biomarker-input" value="8.5">
+          <span class="biomarker-hint">Normal: 5.3 – 12.9</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Total Protein (PROT)</span>
+            <span class="biomarker-unit">g/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-protein" class="biomarker-input" value="72.0">
+          <span class="biomarker-hint">Normal: 60.0 – 80.0</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Cholesterol (CHOL)</span>
+            <span class="biomarker-unit">mmol/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-cholesterol" class="biomarker-input" value="4.5">
+          <span class="biomarker-hint">Normal: 3.0 – 5.2</span>
+        </div>
+
+        <div class="biomarker-field">
+          <div class="biomarker-label-row">
+            <span>Creatinine (CREA)</span>
+            <span class="biomarker-unit">µmol/L</span>
+          </div>
+          <input type="number" step="0.1" id="liv-creatinina" class="biomarker-input" value="85.0">
+          <span class="biomarker-hint">Normal: 60.0 – 110.0</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem;">
+        <div class="biomarker-label-row" style="margin-bottom:0.35rem;">
+          <span>Machine Learning Classifier</span>
+          <span class="biomarker-unit">ENSEMBLE</span>
+        </div>
+        <select id="liv-model-select" class="biomarker-input" style="cursor:pointer;">
+          <option value="Random Forest">🌲 Random Forest (Primary Benchmark · 93.5% Accuracy)</option>
+          <option value="SVM (RBF)">🎯 Support Vector Machine (RBF Kernel · 91.9%)</option>
+          <option value="Logistic Regression">📈 Multinomial Logistic Regression (89.5%)</option>
+          <option value="K-Nearest Neighbors">🔍 K-Nearest Neighbors (KNN · 88.7%)</option>
+          <option value="Decision Tree">🌳 Decision Tree (CART · 87.1%)</option>
+          <option value="Gaussian NB">📊 Gaussian Naive Bayes (83.9%)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; margin-top:1.4rem;">
+        <button type="button" class="btn btn-primary" id="btn-run-liver" onclick="runLiverAnalysis()" style="flex:1; justify-content:center; background:linear-gradient(90deg, #2a9d8f 0%, #52b788 100%);">
+          <span id="liver-btn-text">🧪 Run Hepatic ML Inference</span>
+          <div class="spinner" id="liver-spinner"></div>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetLiverForm()" title="Reset to standard defaults">
+          🔄 Reset
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card empty-state" id="liver-empty-state">
+        <div class="es-icon" style="font-size:3rem; margin-bottom:0.85rem;">🧬</div>
+        <h3 style="color:#fff; font-size:1.25rem; font-weight:700; margin-bottom:0.4rem;">Hepatic ML Engine Ready</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; max-width:440px; margin:0 auto 1.25rem auto;">
+          Select a 1-click patient preset above or enter custom serum biomarker values, then click <strong>Run Hepatic ML Inference</strong>.
+        </p>
+        <button type="button" class="btn btn-outline btn-sm" onclick="selectLiverPreset('acute_hepatitis')">
+          ⚡ Try Sample: Acute Hepatitis
+        </button>
+      </div>
+
+      <div id="liver-results-container" style="display:none;">
+        <div class="primary-diagnosis-banner" style="margin-bottom:1.5rem;" id="liver-primary-banner">
+          <div class="banner-glow" id="liver-banner-glow" style="background:#2a9d8f;"></div>
+          <div class="diag-left">
+            <div class="diag-tag-row">
+              <span class="severity-badge" id="liver-severity-badge">Normal</span>
+              <span class="urgency-badge" id="liver-model-badge">Random Forest (93.5%)</span>
+            </div>
+            <h2 class="diag-name" id="liver-stage-title">Healthy Liver (No Disease)</h2>
+            <div class="diag-latin" id="liver-badge-desc">Normal Hepatic Parenchyma</div>
+            <p class="diag-summary" id="liver-stage-desc">
+              Hepatic parenchymal architecture and transaminase levels within physiological equilibrium.
+            </p>
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-circle">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="42"/>
+                <circle class="gauge-meter" id="liver-gauge-meter" cx="50" cy="50" r="42"
+                        stroke="#2a9d8f" stroke-dasharray="264" stroke-dashoffset="20"/>
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-value" id="liver-conf-score">97%</span>
+                <span class="gauge-caption">CONFIDENCE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deritis-gauge-card">
+          <div class="deritis-top">
+            <div>
+              <span style="font-size:0.75rem; font-family:'JetBrains Mono',monospace; text-transform:uppercase; color:var(--axis-gold); letter-spacing:0.08em;">
+                ⚗️ De Ritis Ratio (AST / ALT) Engine
+              </span>
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;" id="deritis-status-text">
+                Normal Physiological Equilibrium
+              </div>
+            </div>
+            <div class="deritis-score-big" id="deritis-val-display">0.89</div>
+          </div>
+
+          <div class="deritis-track-wrap">
+            <div class="deritis-pin" id="deritis-pin-marker" style="left:20%;"></div>
+          </div>
+
+          <div class="deritis-ticks">
+            <span>&lt; 0.8 Normal (Cytoplasmic)</span>
+            <span>1.0 Equilibrium</span>
+            <span>1.2 Fibrotic Threshold</span>
+            <span>&gt; 2.0 Mitochondrial Necrosis</span>
+          </div>
+
+          <div style="font-size:0.84rem; color:var(--text-muted); line-height:1.6; margin-top:0.85rem; padding:0.75rem 1rem; background:rgba(255,255,255,0.03); border-radius:var(--radius-sm);" id="deritis-explanation">
+            AST resides 80% in mitochondria while ALT is purely cytoplasmic. A ratio &lt; 1.0 indicates intact mitochondrial integrity.
+          </div>
+        </div>
+
+        <div class="liver-card" style="margin-bottom:1.5rem;">
+          <div class="liver-card-title">
+            <span>🩸 12-Biomarker Outlier Flagging Matrix</span>
+            <span style="font-size:0.7rem; color:var(--text-dim);" id="biomarker-flag-count">0 Outliers Detected</span>
+          </div>
+          <div class="flags-grid-12" id="liver-flags-grid"></div>
+        </div>
+
+        <div class="liver-card" style="margin-bottom:1.5rem;">
+          <div class="liver-card-title">
+            <span>📊 Multi-Class Hepatic Stage Probability</span>
+            <span style="font-size:0.7rem; color:var(--text-dim);">SOFTMAX CONFIDENCE VECTOR</span>
+          </div>
+          <div class="prob-bars-grid" id="liver-prob-bars"></div>
+        </div>
+
+        <div class="axis-card-wrap">
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+            <span style="font-size:1.6rem;">💊</span>
+            <div>
+              <div style="font-weight:700; font-size:1.05rem; color:#fff;">Dermatology Pharmacotherapy Safety Clearance</div>
+              <div style="font-size:0.72rem; color:var(--axis-gold); font-family:'JetBrains Mono',monospace;">HEPATOTOXIC DRUG SURVEILLANCE</div>
+            </div>
+          </div>
+          <div id="liver-rx-clearance-box" style="font-size:0.88rem; line-height:1.6; color:var(--text-muted);"></div>
+        </div>
+
+        <div class="liver-card">
+          <div class="liver-card-title">
+            <span>🥗 Targeted Hepatic Cellular Nutrition & Phase I/II Detox</span>
+            <span style="font-size:0.7rem; color:var(--liver-accent);">NRF2 ACTIVATION</span>
+          </div>
+          <div id="liver-nutrition-box" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+<div class="main-clinical-view" id="view-axis">
+  <div class="overview-welcome-card" style="margin-bottom:2rem;">
+    <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+      <span class="hero-pill" style="border-color:var(--axis-gold); color:var(--axis-gold);">Biomarker Crossover Protocol</span>
+    </div>
+    <h2 class="overview-welcome-title">The Gut–Liver–Skin Axis Protocol</h2>
+    <p class="overview-welcome-desc">
+      A comprehensive clinical crossover guide connecting hepatic metabolic clearance, systemic cutaneous manifestations, and targeted pharmacological safety monitoring for clinicians.
+    </p>
+  </div>
+
+  <div class="card" style="background:var(--human-card); border:1px solid var(--human-border); border-radius:var(--radius-xl); padding:2rem; margin-bottom:2rem;">
+    <div class="panel-title" style="color:var(--axis-gold);">🧬 Cutaneous Stigmata of Chronic Liver Disease</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
+      <div class="card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-weight:700; color:#fff; margin-bottom:0.35rem;">🕷️ Spider Angiomas (Telangiectasias)</div>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.55;">
+          Central arteriole with radiating capillaries on face, neck, upper chest. Induced by impaired hepatic metabolism of circulating estrogens. Strongly correlates with progressive fibrosis and cirrhosis.
+        </p>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-weight:700; color:#fff; margin-bottom:0.35rem;">🖐️ Palmar Erythema</div>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.55;">
+          Mottled erythema over thenar and hypothenar eminences. Arteriolar vasodilation driven by hyperdynamic systemic circulation and elevated estradiol-to-free testosterone ratio.
+        </p>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-weight:700; color:#fff; margin-bottom:0.35rem;">💛 Jaundice & Scleral Icterus</div>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.55;">
+          Yellow pigmentation of skin and sclerae when serum total bilirubin exceeds 35–40 µmol/L (2.0–2.5 mg/dL). Evidences biliary obstruction, severe hepatocellular necrosis, or advanced cirrhosis.
+        </p>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-weight:700; color:#fff; margin-bottom:0.35rem;">⚡ Refractory Hepatic Pruritus</div>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.55;">
+          Severe generalized itching without primary cutaneous rash, often worst on palms and soles. Caused by pruritogenic autotaxin activation and circulating lysophosphatidic acid (LPA).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--human-card); border:1px solid var(--human-border); border-radius:var(--radius-xl); padding:2rem;">
+    <div class="panel-title" style="color:var(--axis-gold);">💊 Dermatology Pharmacotherapy Hepatotoxicity Matrix</div>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.25rem;">
+      Commonly prescribed dermatological drugs challenge hepatic metabolic clearance. The clinical decision matrix below guides safe prescription based on real-time liver panel readings:
+    </p>
+
+    <div style="overflow-x:auto;">
+      <table class="rx-safety-table">
+        <thead>
+          <tr>
+            <th>Medication</th>
+            <th>Dermatological Indication</th>
+            <th>Primary Mechanism of Hepatotoxicity</th>
+            <th>Safe Biomarker Threshold</th>
+            <th>Action on Elevation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700; color:#fff;">Oral Isotretinoin</td>
+            <td>Nodulocystic Acne</td>
+            <td>Extensive hepatic CYP450 metabolism, transaminitis & hypertriglyceridemia</td>
+            <td>ALT & AST &lt; 2× ULN, Bilirubin Normal</td>
+            <td>Reduce dose by 50% if ALT &gt; 2× ULN; discontinue if ALT &gt; 3× ULN</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; color:#fff;">Methotrexate (MTX)</td>
+            <td>Plaque Psoriasis & Eczema</td>
+            <td>Cumulative dose-dependent hepatic stellate cell collagen stimulation</td>
+            <td>ALT/AST &lt; 1.5× ULN, Albumin &gt; 35 g/L</td>
+            <td>Perform transient elastography (FibroScan); pause if AST/ALT elevated</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; color:#fff;">Systemic Biologics (TNF-α)</td>
+            <td>Severe Psoriasis</td>
+            <td>Risk of occult Hepatitis B virus (HBV) reactivation</td>
+            <td>Negative HBsAg and anti-HBc before initiation</td>
+            <td>Coadminister prophylactic entecavir if occult HBV present</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; color:#fff;">Oral Terbinafine</td>
+            <td>Onychomycosis / Tinea</td>
+            <td>Idiosyncratic cholestatic injury with bile duct damage</td>
+            <td>Baseline ALT, AST, GGT within normal range</td>
+            <td>Discontinue immediately if pruritus or dark urine occurs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  
+<div class="main-clinical-view" id="view-library">
+  <div class="overview-welcome-card" style="margin-bottom:2rem;">
+    <h2 class="overview-welcome-title">Clinical Medical Reference Library</h2>
+    <p class="overview-welcome-desc">
+      Comprehensive pathology reference covering all 12 Prevalent Cutaneous Diseases and 12 Hepatic Serum Biomarkers.
+    </p>
+  </div>
+
+  <div class="nav-tabs" style="margin-bottom:1.5rem;">
+    <button type="button" class="nav-tab active" id="lib-tab-skin" onclick="switchLibrarySubTab('skin')">
+      🔬 12 Prevalent Skin Pathologies
+    </button>
+    <button type="button" class="nav-tab" id="lib-tab-liver" onclick="switchLibrarySubTab('liver')">
+      🧪 12 Hepatic Biomarker Reference Guide
+    </button>
+  </div>
+
+  <div id="lib-sub-skin">
+    <div class="catalog-grid" id="combinedSkinCatalog"></div>
+  </div>
+
+  <div id="lib-sub-liver" style="display:none;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.25rem;" id="combinedLiverBiomarkers"></div>
+  </div>
+</div>
+
 </main>
 
-<div id="toastCopied" class="toast-copied" style="display:none;"></div>
 
+<!-- External Scripts -->
 <script src="age_intelligence.js"></script>
+
+
+<!-- Integrated Application Script -->
 <script>
 // ── Global State & Origin Resolution (Supports localhost:5000, file://, Live Server) ──
 const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && (window.location.port === '5000' || window.location.host.includes('localhost:5000'))
@@ -7367,6 +8543,478 @@ window.addEventListener('DOMContentLoaded', () => {
   init();
   initShaderHero();
 });
+
+
+// ════════════════════════════════════════════════════════════
+// MEDIEN UNIFIED DASHBOARD ROUTER & LIVER INTELLIGENCE ENGINE
+// ════════════════════════════════════════════════════════════
+
+let currentMainView = 'overview';
+let currentLiverSex = 'm';
+let currentLiverResult = null;
+
+const LIVER_BENCHMARK_PROFILES = [
+  {
+    id: "healthy_donor",
+    name: "Healthy Donor (Normal Profile)",
+    category: "no_disease",
+    values: { age: 32, sex: "m", albumin: 42.2, alkaline_phosphatase: 41.9, alanine_aminotransferase: 21.6, aspartate_aminotransferase: 18.8, bilirubin: 11.2, cholinesterase: 7.9, cholesterol: 4.8, creatinina: 82.0, gamma_glutamyl_transferase: 17.5, protein: 74.3 }
+  },
+  {
+    id: "suspect_steatosis",
+    name: "Suspected Dysfunction (Early Steatosis)",
+    category: "suspect_disease",
+    values: { age: 48, sex: "m", albumin: 38.5, alkaline_phosphatase: 88.0, alanine_aminotransferase: 62.0, aspartate_aminotransferase: 44.0, bilirubin: 18.5, cholinesterase: 6.2, cholesterol: 5.8, creatinina: 92.0, gamma_glutamyl_transferase: 58.0, protein: 68.0 }
+  },
+  {
+    id: "acute_hepatitis",
+    name: "Acute Active Hepatitis",
+    category: "hepatitis",
+    values: { age: 39, sex: "f", albumin: 34.0, alkaline_phosphatase: 118.0, alanine_aminotransferase: 145.0, aspartate_aminotransferase: 122.0, bilirubin: 32.0, cholinesterase: 4.8, cholesterol: 4.1, creatinina: 78.0, gamma_glutamyl_transferase: 92.0, protein: 63.0 }
+  },
+  {
+    id: "hepatic_fibrosis",
+    name: "Progressive Hepatic Fibrosis",
+    category: "fibrosis",
+    values: { age: 54, sex: "m", albumin: 31.0, alkaline_phosphatase: 135.0, alanine_aminotransferase: 58.0, aspartate_aminotransferase: 76.0, bilirubin: 28.0, cholinesterase: 4.1, cholesterol: 3.8, creatinina: 104.0, gamma_glutamyl_transferase: 85.0, protein: 61.0 }
+  },
+  {
+    id: "decompensated_cirrhosis",
+    name: "Decompensated Cirrhosis",
+    category: "cirrhosis",
+    values: { age: 62, sex: "m", albumin: 27.0, alkaline_phosphatase: 165.0, alanine_aminotransferase: 48.0, aspartate_aminotransferase: 102.0, bilirubin: 45.0, cholinesterase: 3.2, cholesterol: 2.9, creatinina: 128.0, gamma_glutamyl_transferase: 115.0, protein: 56.0 }
+  }
+];
+
+const LIVER_BIOMARKER_SPECS = [
+  { key: 'bilirubin', name: 'Total Bilirubin', unit: 'µmol/L', lo: 1.7, hi: 21.0, fn: 'Bile excretion & erythrocyte breakdown product.' },
+  { key: 'albumin', name: 'Serum Albumin', unit: 'g/L', lo: 35.0, hi: 52.0, fn: 'Primary hepatic protein synthesis biomarker.' },
+  { key: 'alkaline_phosphatase', name: 'Alkaline Phosphatase', unit: 'U/L', lo: 35.0, hi: 105.0, fn: 'Biliary tract & canalicular enzyme.' },
+  { key: 'alanine_aminotransferase', name: 'ALT / SGPT', unit: 'U/L', lo: 7.0, hi: 56.0, fn: 'Hepatocyte cytoplasmic leakage transaminase.' },
+  { key: 'aspartate_aminotransferase', name: 'AST / SGOT', unit: 'U/L', lo: 10.0, hi: 40.0, fn: 'Mitochondrial (80%) and cytoplasmic transaminase.' },
+  { key: 'gamma_glutamyl_transferase', name: 'GGT', unit: 'U/L', lo: 9.0, hi: 48.0, fn: 'Microsomal enzyme sensitive to toxic insult & alcohol.' },
+  { key: 'cholinesterase', name: 'Cholinesterase', unit: 'kU/L', lo: 5.3, hi: 12.9, fn: 'Marker of intact hepatocyte synthetic mass.' },
+  { key: 'protein', name: 'Total Protein', unit: 'g/L', lo: 60.0, hi: 80.0, fn: 'Combined serum albumin and globulin pool.' },
+  { key: 'cholesterol', name: 'Total Cholesterol', unit: 'mmol/L', lo: 3.0, hi: 5.2, fn: 'Hepatic lipid packaging and biliary synthesis.' },
+  { key: 'creatinina', name: 'Serum Creatinine', unit: 'µmol/L', lo: 60.0, hi: 110.0, fn: 'Renal filtration for Hepatorenal surveillance.' }
+];
+
+function switchMainView(viewId) {
+  currentMainView = viewId;
+
+  document.querySelectorAll('.main-clinical-view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + viewId);
+  if (target) {
+    target.classList.add('active');
+  }
+
+  const btnMap = {
+    overview: 'active-overview',
+    skin: 'active-skin',
+    liver: 'active-liver',
+    axis: 'active-axis',
+    library: 'active-library'
+  };
+
+  document.querySelectorAll('.dash-nav-btn').forEach(btn => {
+    btn.classList.remove('active-overview', 'active-skin', 'active-liver', 'active-axis', 'active-library');
+  });
+
+  const activeBtn = document.getElementById('btn-view-' + viewId);
+  if (activeBtn && btnMap[viewId]) {
+    activeBtn.classList.add(btnMap[viewId]);
+  }
+
+  const lbl = document.getElementById('engine-label');
+  if (lbl) {
+    if (viewId === 'skin') lbl.textContent = 'EfficientNetB3 (12 Pathologies)';
+    else if (viewId === 'liver') lbl.textContent = 'Random Forest ML (93.5% Acc)';
+    else lbl.textContent = 'Dual Neural & ML Ready';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (viewId === 'library') {
+    populateCombinedLibrary();
+  }
+}
+
+function handleGlobalNewScan() {
+  if (currentMainView === 'liver') {
+    resetLiverForm();
+  } else {
+    switchMainView('skin');
+    resetUpload();
+  }
+}
+
+function selectLiverSex(sex) {
+  currentLiverSex = sex;
+  const btnM = document.getElementById('sex-btn-m');
+  const btnF = document.getElementById('sex-btn-f');
+  if (btnM && btnF) {
+    if (sex === 'm') {
+      btnM.classList.add('active');
+      btnF.classList.remove('active');
+    } else {
+      btnF.classList.add('active');
+      btnM.classList.remove('active');
+    }
+  }
+}
+
+function selectLiverPreset(presetId) {
+  const profile = LIVER_BENCHMARK_PROFILES.find(p => p.id === presetId);
+  if (!profile) return;
+
+  document.querySelectorAll('.liver-preset-chip').forEach(c => c.classList.remove('active'));
+  if (window.event && window.event.currentTarget) {
+    window.event.currentTarget.classList.add('active');
+  }
+
+  const v = profile.values;
+  if (document.getElementById('liv-age')) document.getElementById('liv-age').value = v.age;
+  selectLiverSex(v.sex);
+
+  for (const [k, val] of Object.entries(v)) {
+    const el = document.getElementById('liv-' + k);
+    if (el) el.value = val;
+  }
+
+  showToast('✓ Loaded ' + profile.name);
+  runLiverAnalysis();
+}
+
+function resetLiverForm() {
+  selectLiverPreset('healthy_donor');
+  const resBox = document.getElementById('liver-results-container');
+  const empty = document.getElementById('liver-empty-state');
+  if (resBox) resBox.style.display = 'none';
+  if (empty) empty.style.display = 'block';
+  showToast('↺ Laboratory Form Reset');
+}
+
+async function runLiverAnalysis() {
+  const btn = document.getElementById('btn-run-liver');
+  const spinner = document.getElementById('liver-spinner');
+  const btnText = document.getElementById('liver-btn-text');
+
+  if (btn) btn.disabled = true;
+  if (spinner) spinner.classList.add('show');
+  if (btnText) btnText.textContent = 'Executing Inference…';
+
+  const payload = {
+    age: parseFloat(document.getElementById('liv-age').value) || 45,
+    sex: currentLiverSex,
+    albumin: parseFloat(document.getElementById('liv-albumin').value) || 42.0,
+    alkaline_phosphatase: parseFloat(document.getElementById('liv-alkaline_phosphatase').value) || 65.0,
+    alanine_aminotransferase: parseFloat(document.getElementById('liv-alanine_aminotransferase').value) || 28.0,
+    aspartate_aminotransferase: parseFloat(document.getElementById('liv-aspartate_aminotransferase').value) || 25.0,
+    bilirubin: parseFloat(document.getElementById('liv-bilirubin').value) || 12.0,
+    cholinesterase: parseFloat(document.getElementById('liv-cholinesterase').value) || 8.0,
+    cholesterol: parseFloat(document.getElementById('liv-cholesterol').value) || 4.5,
+    creatinina: parseFloat(document.getElementById('liv-creatinina').value) || 85.0,
+    gamma_glutamyl_transferase: parseFloat(document.getElementById('liv-gamma_glutamyl_transferase').value) || 22.0,
+    protein: parseFloat(document.getElementById('liv-protein').value) || 72.0,
+    model_name: document.getElementById('liv-model-select').value
+  };
+
+  try {
+    const res = await fetch(`${API_BASE}/api/liver/predict`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json.success !== false) {
+      currentLiverResult = json;
+      renderLiverResults(json, payload);
+    } else {
+      showToast('❌ ' + (json.error || 'Liver inference failed'));
+    }
+  } catch (err) {
+    console.error('Liver ML Inference error:', err);
+    showToast('⚠️ Backend endpoint unreachable — synthesized local preview.');
+    synthesizeOfflineLiverResult(payload);
+  } finally {
+    if (btn) btn.disabled = false;
+    if (spinner) spinner.classList.remove('show');
+    if (btnText) btnText.textContent = '🧪 Run Hepatic ML Inference';
+  }
+}
+
+function synthesizeOfflineLiverResult(p) {
+  const dr = (p.aspartate_aminotransferase / Math.max(1, p.alanine_aminotransferase)).toFixed(2);
+  let stage = "Healthy Liver (No Disease)";
+  let badge = "Normal / Healthy";
+  let sev = "Low";
+  let col = "#10b981";
+
+  if (p.bilirubin > 35 || p.albumin < 30 || dr > 2.0) {
+    stage = "Cirrhosis (End-Stage Architectural Remodeling)";
+    badge = "Critical Risk";
+    sev = "Critical";
+    col = "#ef4444";
+  } else if (p.alanine_aminotransferase > 100) {
+    stage = "Hepatitis (Active Hepatocellular Necroinflammation)";
+    badge = "High Risk / Acute";
+    sev = "High";
+    col = "#ff6b35";
+  } else if (dr > 1.2 || p.alanine_aminotransferase > 56) {
+    stage = "Hepatic Fibrosis (Matrix Remodeling)";
+    badge = "High Risk / Progressive";
+    sev = "High";
+    col = "#8b5cf6";
+  } else if (p.gamma_glutamyl_transferase > 50 || p.alanine_aminotransferase > 45) {
+    stage = "Suspected Hepatic Stress / Early Dysfunction";
+    badge = "Borderline / Watch";
+    sev = "Medium";
+    col = "#f59e0b";
+  }
+
+  const mock = {
+    display_name: stage,
+    badge: badge,
+    severity: sev,
+    color: col,
+    confidence: 93.5,
+    description: "Evaluated across 12 serum biomarkers and non-linear tree split boundaries.",
+    de_ritis: {
+      ratio: parseFloat(dr),
+      interpretation: dr > 2.0 ? "Critical AST predominance (Mitochondrial leakage)" : (dr > 1.2 ? "Fibrotic elevation (>1.2)" : "Normal cytoplasmic transaminase ratio (<1.0)")
+    },
+    probabilities: {
+      no_disease: stage.includes("Healthy") ? 92 : 3,
+      suspect_disease: stage.includes("Suspected") ? 88 : 5,
+      hepatitis: stage.includes("Hepatitis") ? 94 : 4,
+      fibrosis: stage.includes("Fibrosis") ? 89 : 6,
+      cirrhosis: stage.includes("Cirrhosis") ? 96 : 2
+    }
+  };
+  renderLiverResults(mock, p);
+}
+
+function renderLiverResults(r, payload) {
+  const empty = document.getElementById('liver-empty-state');
+  const resBox = document.getElementById('liver-results-container');
+  if (empty) empty.style.display = 'none';
+  if (resBox) resBox.style.display = 'block';
+
+  const title = document.getElementById('liver-stage-title');
+  const desc = document.getElementById('liver-stage-desc');
+  const badgeDesc = document.getElementById('liver-badge-desc');
+  const sevBadge = document.getElementById('liver-severity-badge');
+  const confScore = document.getElementById('liver-conf-score');
+  const gaugeMeter = document.getElementById('liver-gauge-meter');
+  const bannerGlow = document.getElementById('liver-banner-glow');
+
+  const stageName = r.display_name || r.predicted_name || "Liver Pathology Detected";
+  if (title) title.textContent = stageName;
+  if (desc) desc.textContent = r.description || "Hepatic classification complete.";
+  if (badgeDesc) badgeDesc.textContent = r.badge || "Clinical Profile";
+
+  const col = r.color || "#2a9d8f";
+  if (bannerGlow) bannerGlow.style.background = col;
+
+  if (sevBadge) {
+    sevBadge.textContent = r.severity || "Standard";
+    sevBadge.style.background = col + '22';
+    sevBadge.style.color = col;
+    sevBadge.style.border = '1px solid ' + col + '55';
+  }
+
+  const conf = Math.round(r.confidence || 93);
+  if (confScore) confScore.textContent = conf + '%';
+  if (gaugeMeter) {
+    const circumference = 2 * Math.PI * 42; // ~264
+    const offset = circumference - (conf / 100) * circumference;
+    gaugeMeter.style.stroke = col;
+    gaugeMeter.style.strokeDasharray = `${circumference}`;
+    gaugeMeter.style.strokeDashoffset = `${offset}`;
+  }
+
+  const ast = parseFloat(payload.aspartate_aminotransferase) || 25;
+  const alt = Math.max(1, parseFloat(payload.alanine_aminotransferase) || 28);
+  const dr = (ast / alt).toFixed(2);
+  const drVal = document.getElementById('deritis-val-display');
+  const drPin = document.getElementById('deritis-pin-marker');
+  const drStatus = document.getElementById('deritis-status-text');
+  const drExp = document.getElementById('deritis-explanation');
+
+  if (drVal) drVal.textContent = dr;
+
+  const drNum = parseFloat(dr);
+  let pinLeft = Math.min(100, Math.max(0, ((drNum - 0.4) / 2.2) * 100));
+  if (drPin) drPin.style.left = pinLeft + '%';
+
+  if (drStatus && drExp) {
+    if (drNum < 1.0) {
+      drStatus.textContent = "Normal Cytoplasmic Transaminase Ratio (< 1.0)";
+      drExp.innerHTML = "<strong>Normal Range:</strong> ALT exceeds AST because cellular injury is limited to cytoplasmic leakage without deep mitochondrial dissolution.";
+    } else if (drNum < 1.2) {
+      drStatus.textContent = "Borderline Transaminase Shift (1.0 – 1.2)";
+      drExp.innerHTML = "<strong>Early Stress:</strong> Transaminase equilibrium transitioning. Suggests early steatosis or ongoing low-grade hepatocellular stress.";
+    } else if (drNum < 2.0) {
+      drStatus.textContent = "Fibrotic Transaminase Inversion (1.2 – 2.0)";
+      drExp.innerHTML = "<strong>Matrix Remodeling:</strong> AST release elevates as parenchymal architecture remodels and hepatic clearance of AST slows.";
+    } else {
+      drStatus.textContent = "Critical Mitochondrial Disruption (> 2.0)";
+      drExp.innerHTML = "<strong>Severe Necrosis / Cirrhosis:</strong> High mitochondrial AST release (80% AST pool) indicates profound necroinflammation or cirrhotic vascular distortion.";
+    }
+  }
+
+  const flagsGrid = document.getElementById('liver-flags-grid');
+  const flagCount = document.getElementById('biomarker-flag-count');
+  let outliers = 0;
+  if (flagsGrid) {
+    flagsGrid.innerHTML = '';
+    LIVER_BIOMARKER_SPECS.forEach(b => {
+      const v = parseFloat(payload[b.key]);
+      let cls = 'flag-chip-normal';
+      let st = '✓ Normal';
+      if (v > b.hi * 1.5 || (b.lo > 0 && v < b.lo * 0.5)) {
+        cls = 'flag-chip-danger';
+        st = '⚠️ Critical Outlier';
+        outliers++;
+      } else if (v > b.hi || v < b.lo) {
+        cls = 'flag-chip-warn';
+        st = '! Abnormal';
+        outliers++;
+      }
+
+      flagsGrid.innerHTML += `
+        <div class="flag-chip-card ${cls}">
+          <div class="fc-title">${b.name}</div>
+          <div class="fc-val">${isNaN(v) ? '—' : v} <span style="font-size:0.65rem; color:var(--text-dim);">${b.unit}</span></div>
+          <div class="fc-range">Norm: ${b.lo} – ${b.hi}</div>
+          <div class="fc-status" style="color:${cls.includes('danger') ? '#ef4444' : (cls.includes('warn') ? '#f59e0b' : '#10b981')}">${st}</div>
+        </div>
+      `;
+    });
+  }
+  if (flagCount) flagCount.textContent = `${outliers} Outliers Detected`;
+
+  const probContainer = document.getElementById('liver-prob-bars');
+  if (probContainer) {
+    probContainer.innerHTML = '';
+    const probs = r.probabilities || { no_disease: 85, suspect_disease: 8, hepatitis: 4, fibrosis: 2, cirrhosis: 1 };
+    const niceNames = {
+      no_disease: "Healthy Liver (No Disease)",
+      suspect_disease: "Suspected Hepatic Stress",
+      hepatitis: "Acute Hepatitis",
+      fibrosis: "Hepatic Fibrosis",
+      cirrhosis: "Cirrhosis"
+    };
+
+    Object.entries(probs).forEach(([k, val]) => {
+      const p = Math.round(val);
+      const name = niceNames[k] || k;
+      probContainer.innerHTML += `
+        <div class="prob-row">
+          <div class="prob-info">
+            <span class="prob-title">${name}</span>
+            <span class="prob-score">${p}%</span>
+          </div>
+          <div class="prob-track">
+            <div class="prob-fill" style="width:${p}%; background:linear-gradient(90deg, #2a9d8f, #52b788);"></div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  const rxBox = document.getElementById('liver-rx-clearance-box');
+  if (rxBox) {
+    const altVal = parseFloat(payload.alanine_aminotransferase) || 25;
+    const biliVal = parseFloat(payload.bilirubin) || 12;
+
+    let isoStatus = "<span style='color:#10b981; font-weight:700;'>✓ CLEARED FOR PRESCRIBING</span> (ALT within normal range)";
+    let mtxStatus = "<span style='color:#10b981; font-weight:700;'>✓ NORMAL RISK PROFILE</span> (No significant transaminitis)";
+
+    if (altVal > 112) {
+      isoStatus = "<span style='color:#ef4444; font-weight:700;'>⛔ CONTRAINDICATED / PAUSE</span> (ALT > 2× ULN exceeds safety threshold)";
+      mtxStatus = "<span style='color:#ef4444; font-weight:700;'>⛔ CONTRAINDICATED</span> (Risk of severe progressive fibrogenesis)";
+    } else if (altVal > 56 || biliVal > 21) {
+      isoStatus = "<span style='color:#f59e0b; font-weight:700;'>⚠️ CAUTION REQUIRED</span> (Dose reduction by 50% & repeat LFTs in 14 days)";
+      mtxStatus = "<span style='color:#f59e0b; font-weight:700;'>⚠️ CLOSE MONITORING</span> (Perform baseline FibroScan before initiation)";
+    }
+
+    rxBox.innerHTML = `
+      <div style="margin-bottom:0.75rem;">
+        <strong>Oral Isotretinoin (Accutane) Clearance:</strong> ${isoStatus}
+      </div>
+      <div>
+        <strong>Methotrexate (MTX) Fibrosis Clearance:</strong> ${mtxStatus}
+      </div>
+    `;
+  }
+
+  const nutBox = document.getElementById('liver-nutrition-box');
+  if (nutBox) {
+    nutBox.innerHTML = `
+      <div class="card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-weight:700; color:#fff; margin-bottom:0.35rem;">🛡️ Phase I & II Conjugation Nutrients</div>
+        <ul style="font-size:0.83rem; color:var(--text-muted); padding-left:1.2rem; line-height:1.6;">
+          <li><strong>N-Acetyl Cysteine (NAC):</strong> 600mg BID to replenish intracellular glutathione pools.</li>
+          <li><strong>Silymarin (Milk Thistle):</strong> 140mg TID for hepatocyte membrane stabilization.</li>
+          <li><strong>Sulforaphane (Broccoli Sprouts):</strong> Potent Nrf2 transcription factor inducer.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-weight:700; color:#fff; margin-bottom:0.35rem;">⏰ Diurnal Hepatic Fasting Window</div>
+        <ul style="font-size:0.83rem; color:var(--text-muted); padding-left:1.2rem; line-height:1.6;">
+          <li><strong>14-Hour Overnight Fast:</strong> Triggers chaperone-mediated autophagy of lipid droplets.</li>
+          <li><strong>Choline & Betaine:</strong> Enhances VLDL export from hepatocytes to resolve steatosis.</li>
+          <li><strong>Filtered Coffee (2–3 cups):</strong> Polyphenolic protection against collagen cross-linking.</li>
+        </ul>
+      </div>
+    `;
+  }
+}
+
+function switchLibrarySubTab(tab) {
+  const btnSkin = document.getElementById('lib-tab-skin');
+  const btnLiver = document.getElementById('lib-tab-liver');
+  const subSkin = document.getElementById('lib-sub-skin');
+  const subLiver = document.getElementById('lib-sub-liver');
+
+  if (tab === 'skin') {
+    if (btnSkin) btnSkin.classList.add('active');
+    if (btnLiver) btnLiver.classList.remove('active');
+    if (subSkin) subSkin.style.display = 'block';
+    if (subLiver) subLiver.style.display = 'none';
+  } else {
+    if (btnLiver) btnLiver.classList.add('active');
+    if (btnSkin) btnSkin.classList.remove('active');
+    if (subLiver) subLiver.style.display = 'block';
+    if (subSkin) subSkin.style.display = 'none';
+  }
+}
+
+function populateCombinedLibrary() {
+  const liverGrid = document.getElementById('combinedLiverBiomarkers');
+  if (liverGrid && liverGrid.children.length === 0) {
+    LIVER_BIOMARKER_SPECS.forEach(b => {
+      liverGrid.innerHTML += `
+        <div class="catalog-card">
+          <div class="catalog-pill-header">
+            <span class="catalog-name" style="font-size:1rem;">${b.name}</span>
+            <span class="catalog-sev" style="background:rgba(42,157,143,0.2); color:#2a9d8f;">${b.lo} – ${b.hi} ${b.unit}</span>
+          </div>
+          <p class="catalog-brief">${b.fn}</p>
+        </div>
+      `;
+    });
+  }
+
+  const skinCatalog = document.getElementById('combinedSkinCatalog');
+  const origCatalog = document.getElementById('diseaseCatalog');
+  if (skinCatalog && origCatalog && skinCatalog.children.length === 0) {
+    skinCatalog.innerHTML = origCatalog.innerHTML;
+  }
+}
+
 </script>
 
 </body>

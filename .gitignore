@@ -16,6 +16,7 @@ __pycache__/
 *.bak2
 scratch/
 temp_*
+~$*
 
 # Runtime uploads and logs
 uploads/*
