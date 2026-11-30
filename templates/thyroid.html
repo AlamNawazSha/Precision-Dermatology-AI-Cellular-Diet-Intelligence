@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Thyroid Health Suite & Lab Interpreter - PulseAI{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="badge-live" style="color: #8b5cf6; background: rgba(139, 92, 246, 0.12); border-color: rgba(139, 92, 246, 0.3);">
+    <span class="dot-pulse" style="background: #8b5cf6;"></span> Endocrine & Metabolic Intelligence Active
+  </div>
+  <h1>Thyroid Health Suite & Lab Interpreter</h1>
+  <p>Assess thyroid symptoms (Hypothyroidism vs Hyperthyroidism), interpret your TSH, Free T3, and Free T4 blood lab reports, and connect with experienced Endocrinologists.</p>
+</section>
+
+<!-- Two-Column Grid: Symptom Screener & Lab Report Interpreter -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-bottom: 32px;">
+
+  <!-- 1. Clinical Symptom Screener Card -->
+  <div class="glass-card">
+    <div class="card-header-bar" style="margin-bottom: 16px; padding-bottom: 12px;">
+      <div class="card-title-icon">
+        <div class="icon-box" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.2);">🦋</div>
+        <div>
+          <h3>Thyroid Symptom Screener</h3>
+          <p class="hint">Check all symptoms you have experienced recently</p>
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="/thyroid">
+      <input type="hidden" name="mode" value="screener">
+
+      <div style="margin-bottom: 16px;">
+        <div style="font-size: 13px; font-weight: 700; color: #8b5cf6; text-transform: uppercase; margin-bottom: 8px;">
+          Hypothyroid Indicators (Underactive)
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="fatigue" value="1"> Constant fatigue, sluggishness & brain fog
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="cold_intolerance" value="1"> Cold intolerance (feeling cold easily)
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="weight_gain" value="1"> Unexplained weight gain / difficulty losing weight
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="constipation" value="1"> Chronic constipation & slow digestion
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="dry_skin" value="1"> Rough dry skin & brittle nails
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="hair_loss" value="1"> Hair thinning & outer eyebrow loss
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="goiter" value="1"> Swollen lower neck / feeling of tight collar (Goiter)
+          </label>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <div style="font-size: 13px; font-weight: 700; color: #f59e0b; text-transform: uppercase; margin-bottom: 8px;">
+          Hyperthyroid Indicators (Overactive)
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="heat_intolerance" value="1"> Heat intolerance & excessive sweating
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="weight_loss" value="1"> Unintended weight loss despite good appetite
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="palpitations" value="1"> Rapid heartbeat, palpitations or racing pulse
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="hand_tremors" value="1"> Hand tremors & shaky fingers
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="insomnia" value="1"> Anxiety, nervousness & insomnia
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">
+        <span>📊</span> Compute Thyroid Risk Profile
+      </button>
+    </form>
+
+    {% if screener %}
+      <div style="margin-top: 20px; padding: 18px; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--card-border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Screener Result</span>
+          <span class="badge-priority {{ screener.urgency }}">{{ screener.urgency }} Priority</span>
+        </div>
+        <h4 style="font-size: 17px; color: var(--text-main); margin-bottom: 6px;">{{ screener.status }}</h4>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">{{ screener.summary }}</p>
+        <div style="font-size: 12px; font-weight: 600; color: var(--text-muted);">
+          Hypo Score: <b>{{ screener.hypo_score }}</b> &bull; Hyper Score: <b>{{ screener.hyper_score }}</b>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- 2. Blood Lab Report Interpreter (TSH, FT3, FT4) Card -->
+  <div class="glass-card">
+    <div class="card-header-bar" style="margin-bottom: 16px; padding-bottom: 12px;">
+      <div class="card-title-icon">
+        <div class="icon-box" style="background: rgba(14, 165, 233, 0.1); color: var(--primary);">🧪</div>
+        <div>
+          <h3>TSH & Thyroid Blood Lab Interpreter</h3>
+          <p class="hint">Enter values from your latest lab blood test</p>
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="/thyroid">
+      <input type="hidden" name="mode" value="lab">
+
+      <div class="form-group">
+        <label class="form-label">
+          <span>Serum TSH (Thyroid Stimulating Hormone)</span>
+          <span class="hint">Normal: 0.45 – 4.50 mIU/L</span>
+        </label>
+        <input type="number" step="0.01" name="tsh" class="form-control" placeholder="e.g. 5.80" required>
+      </div>
+
+      <div class="controls-grid" style="margin-bottom: 18px;">
+        <div>
+          <label class="form-label">
+            <span>Free T4 (FT4)</span>
+            <span class="hint">0.8 – 1.8 ng/dL</span>
+          </label>
+          <input type="number" step="0.01" name="ft4" class="form-control" placeholder="e.g. 0.95">
+        </div>
+        <div>
+          <label class="form-label">
+            <span>Free T3 (FT3)</span>
+            <span class="hint">2.0 – 4.4 pg/mL</span>
+          </label>
+          <input type="number" step="0.01" name="ft3" class="form-control" placeholder="e.g. 2.80">
+        </div>
+      </div>
+
+      <div style="padding: 12px; background: rgba(14, 165, 233, 0.08); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-muted); margin-bottom: 18px;">
+        💡 <b>Clinical Guidance:</b> Blood samples for TSH should ideally be drawn in the early morning in a fasting state for peak diagnostic precision.
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        <span>🔬</span> Interpret Thyroid Lab Numbers
+      </button>
+    </form>
+
+    {% if lab %}
+      <div style="margin-top: 20px; padding: 18px; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--card-border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Lab Interpretation</span>
+          <span class="badge-priority {{ lab.urgency }}">{{ lab.urgency }}</span>
+        </div>
+        <h4 style="font-size: 18px; color: #8b5cf6; margin-bottom: 6px;">{{ lab.status }}</h4>
+        <p style="font-size: 13px; color: var(--text-main); margin-bottom: 12px;">{{ lab.interpretation }}</p>
+        <div style="font-size: 12px; color: var(--text-muted);">
+          Entered TSH: <b>{{ lab.tsh }} mIU/L</b> | Free T4: <b>{{ lab.ft4 or 'Not entered' }}</b> | Free T3: <b>{{ lab.ft3 or 'Not entered' }}</b>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<!-- Dietary & Lifestyle Recommendations for Thyroid Health -->
+<div class="glass-card">
+  <div class="card-header-bar">
+    <div class="card-title-icon">
+      <div class="icon-box" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">🥗</div>
+      <div>
+        <h2>Evidence-Based Thyroid Nutrition & Self-Care</h2>
+        <p class="hint">Dietary minerals, lifestyle protocols, and goitrogen moderation</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+    <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 16px;">
+      <h4 style="color: #10b981; margin-bottom: 8px;">🧂 Iodine & Selenium Balance</h4>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+        Thyroid peroxidase enzymes require trace selenium to convert inactive T4 into active T3. Incorporate 1-2 Brazil nuts, sunflower seeds, and iodized sea salt daily.
+      </p>
+    </div>
+
+    <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 16px;">
+      <h4 style="color: #f59e0b; margin-bottom: 8px;">🥦 Goitrogenic Foods Advice</h4>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+        Cruciferous vegetables (cabbage, cauliflower, broccoli, kale) contain glucosinolates. Thorough cooking or steaming deactivates goitrogens, making them safe for hypothyroid patients.
+      </p>
+    </div>
+
+    <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 16px;">
+      <h4 style="color: #0284c7; margin-bottom: 8px;">💊 Medication Timing Rule</h4>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+        If prescribed Levothyroxine (e.g. Thyronorm/Eltroxin), take it on an empty stomach with plain water at least 45 minutes before morning tea, coffee, or calcium/iron supplements.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Specialist Endocrinologists for Consultation -->
+<div class="glass-card">
+  <div class="card-header-bar">
+    <div>
+      <h2>Consult Leading Endocrinologists & Thyroid Specialists</h2>
+      <p class="hint">Book online tele-consultation or in-person hospital visits</p>
+    </div>
+    <a href="/consultancy?specialty=Endocrinologist" class="btn btn-secondary" style="font-size: 13px;">View All Doctors</a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+    {% for doc in doctors %}
+      <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 18px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-weight: 700; font-size: 16px; color: var(--text-main);">{{ doc.name }}</div>
+          <div style="font-size: 12px; color: #8b5cf6; font-weight: 600;">{{ doc.title }}</div>
+          <div style="font-size: 12px; color: var(--text-muted);">{{ doc.hospital }} &bull; {{ doc.experience_years }} yrs exp</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 4px;">₹{{ doc.fee }} &bull; Next Slot: {{ doc.next_slot }}</div>
+        </div>
+        <a href="/consultancy?symptom=thyroid#bookForm" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px; background: #8b5cf6;">
+          Book Slot
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

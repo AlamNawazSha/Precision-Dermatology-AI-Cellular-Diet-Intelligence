@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MediAI 360° — Precision Multi-Modal Clinical Health Suite{% endblock %}</title>
+  <meta name="description" content="Unified Multi-Modal Clinical AI Platform: NLP Symptom Triage, DermAI 360 Cutaneous Neural Vision, HepatoAI Liver Biomarker ML, Cardiac Center, Thyroid Suite, Doctor Appointments & Hospital Locator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="logo-group" style="text-decoration: none;">
+        <div class="logo-icon-pulse">🩺</div>
+        <div class="logo-text">
+          MediAI<span>360°</span>
+          <span class="logo-badge">PulseAI Unified</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}" title="Unified Clinical Command Center"><span>🏠</span> Command Center</a></li>
+          <li><a href="/symptoms" class="nav-link {% if request.path == '/symptoms' %}active{% endif %}"><span>🩺</span> Symptoms</a></li>
+          <li><a href="/dermatology" class="nav-link {% if request.path == '/dermatology' %}active{% endif %}" style="font-weight: 700; color: #ec4899;"><span>🔬</span> DermAI 360°</a></li>
+          <li><a href="/liver" class="nav-link {% if request.path == '/liver' %}active{% endif %}" style="font-weight: 700; color: #00d2ff;"><span>🧪</span> HepatoAI</a></li>
+          <li><a href="/cardiac" class="nav-link {% if request.path == '/cardiac' %}active{% endif %}" style="font-weight: 700; color: #ef4444;"><span>🫀</span> Cardiac</a></li>
+          <li><a href="/thyroid" class="nav-link {% if request.path == '/thyroid' %}active{% endif %}" style="font-weight: 700; color: #8b5cf6;"><span>🦋</span> Thyroid</a></li>
+          <li><a href="/vitals" class="nav-link {% if request.path == '/vitals' %}active{% endif %}"><span>🏃</span> Vitals</a></li>
+          <li><a href="/consultancy" class="nav-link {% if request.path == '/consultancy' %}active{% endif %}"><span>👨‍⚕️</span> Doctors</a></li>
+          <li><a href="/appointments" class="nav-link {% if request.path == '/appointments' %}active{% endif %}"><span>📅</span> Bookings</a></li>
+          <li><a href="/hospitals" class="nav-link {% if request.path == '/hospitals' %}active{% endif %}"><span>🏥</span> Hospitals</a></li>
+          <li><a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}"><span>📊</span> Analytics</a></li>
+          <li><a href="/emergency" class="nav-link {% if request.path == '/emergency' %}active{% endif %}"><span>🚨</span> Emergency</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark/Light Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div style="max-width: 1280px; margin: 16px auto 0; padding: 0 24px;">
+        {% for category, message in messages %}
+          <div style="padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+                      background: {% if category == 'success' %}rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35);{% elif category == 'danger' %}rgba(239, 68, 68, 0.18); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.35);{% else %}rgba(14, 165, 233, 0.18); color: #0284c7; border: 1px solid rgba(14, 165, 233, 0.35);{% endif %}">
+            <span>✨ {{ message }}</span>
+            <span style="cursor: pointer;" onclick="this.parentElement.remove()">✕</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Content Area -->
+  <main class="main-wrapper">
+    {% block content %}{% endblock %}
+
+    <!-- Global Medical Disclaimer Banner -->
+    <aside class="medical-disclaimer-box">
+      <div class="disclaimer-icon">⚕️</div>
+      <div>
+        <strong>Academic Clinical Decision Support Prototype:</strong> MediAI 360° & PulseAI combine multi-modal artificial intelligence: Transfer Learning Neural Vision, Hepatic Biomarker ML, NLP Symptom Triage, and Cardiovascular/Endocrine rule heuristics. Output is designed for educational triage simulation and clinical decision-support demonstrations. For acute, crushing, or life-threatening medical emergencies, dial <strong>108 / 112 / 911</strong> immediately.
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <b>MediAI 360° • PulseAI Multi-Modal Healthcare System</b> &bull; MCA Academic Project
+      </div>
+      <div>
+        Unified Capabilities: 12-Class Skin AI & Cellular Diets + HepatoAI + NLP Triage + Cardiac & Thyroid Suites + Doctor Appointments + GPS Hospital Locator
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

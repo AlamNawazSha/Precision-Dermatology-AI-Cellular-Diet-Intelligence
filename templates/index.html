@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Symptom Triage & Multi-Modal Clinical Intelligence — MediAI 360°{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="badge-live">
+    <span class="dot-pulse"></span> MediAI 360° & PulseAI Multi-Modal Intelligence Active
+  </div>
+  <h1>Intelligent Clinical Triage & Healthcare Suite</h1>
+  <p>Describe physical symptoms in natural language, speak via microphone dictation, or jump directly into our dedicated Cutaneous, Hepatic, Thyroid, or Cardiovascular clinical suites.</p>
+</section>
+
+<!-- Feature Navigation Hub (Multi-Modal Clinical Cards) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px;">
+  <a href="/dermatology" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #ec4899; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🔬</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">DermAI 360° Skin Clinic</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">12 Skin Pathologies, Cellular Diets, 9 Languages & OpenCV Heatmaps</div>
+  </a>
+
+  <a href="/liver" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #00d2ff; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🧪</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">HepatoAI 360° Liver Suite</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">12 Hepatic Biomarkers, ML Ensembles & Gut-Liver-Skin Axis</div>
+  </a>
+
+  <a href="/cardiac" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #ef4444; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🫀</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Cardiac Health Center</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">AHA/ACC BP Staging, Angina vs Reflux, ASCVD 10-Yr Risk</div>
+  </a>
+
+  <a href="/thyroid" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #8b5cf6; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🦋</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Thyroid Health Suite</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">TSH/FT3/FT4 Blood Lab Interpreter & Hypo/Hyper Screener</div>
+  </a>
+
+  <a href="/consultancy" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #0284c7; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">👨‍⚕️</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Consult Specialists</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Book Cardiologists, Dermatologists, Hepatologists, Endocrinologists</div>
+  </a>
+
+  <a href="/hospitals" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #10b981; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🏥</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Nearby Hospitals</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">GPS Distance Haversine Sorting, Emergency Direct Call & Google Maps</div>
+  </a>
+
+  <a href="/dashboard" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #f59e0b; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">📊</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Analytics Dashboard</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Real-Time Epidemiological Charts, Triage KPIs & CSV Export</div>
+  </a>
+
+  <a href="/emergency" class="glass-card" style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #dc2626; padding: 18px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🚨</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Emergency Care</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">1-Click Helplines (108/112) & First-Aid Clinical Protocols</div>
+  </a>
+</div>
+
+<!-- Main Symptom Assessment Consultation Form -->
+<div class="glass-card">
+  <div class="card-header-bar">
+    <div class="card-title-icon">
+      <div class="icon-box">🩺</div>
+      <div>
+        <h2>Symptom Assessment Consultation</h2>
+        <p class="hint">Type naturally, use speech dictation, or tap anatomical symptom tags below</p>
+      </div>
+    </div>
+    <div>
+      <span class="logo-badge">NLP + ML Ensemble</span>
+    </div>
+  </div>
+
+  <form id="symptomForm" method="post" action="/analyze">
+    <!-- Free-text input with embedded Voice Dictation & Presets -->
+    <div class="form-group">
+      <div class="form-label">
+        <span>Describe How You Feel</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <span class="hint">Try presets:</span>
+          <button type="button" class="quick-sample-btn" data-text="I have high fever, chills, persistent dry cough and severe body aches.">Flu</button>
+          <button type="button" class="quick-sample-btn" data-text="Sudden crushing chest pain radiating to left shoulder and severe breathlessness.">Chest/Cardiac</button>
+          <button type="button" class="quick-sample-btn" data-text="Chronic fatigue, unexplained weight gain, cold intolerance, dry skin and swollen neck.">Thyroid</button>
+          <button type="button" class="quick-sample-btn" data-text="Itchy, red scaly patches and plaques with silvery scales on skin.">Skin/Plaque</button>
+          <button type="button" class="quick-sample-btn" data-text="Fatigue, mild jaundice with yellowish eyes, dark urine, and dull pain in right upper abdomen.">Liver/Jaundice</button>
+          <button type="button" class="quick-sample-btn" data-text="One-sided throbbing headache with nausea and light sensitivity.">Migraine</button>
+        </div>
+      </div>
+
+      <div class="text-area-wrapper">
+        <textarea id="symptomsInput" name="symptoms" class="form-control" placeholder="E.g., I have been feeling feverish with a sore throat, dry cough, headache, and severe fatigue since yesterday..." required></textarea>
+
+        <div class="textarea-action-bar">
+          <button type="button" id="voiceInputBtn" class="voice-btn" title="Click and speak your symptoms">
+            <span>🎙️</span> Speak Symptoms
+          </button>
+          <span style="font-size: 12px; color: var(--text-muted);">Speak clearly into microphone</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Categorized Symptom Tag Selector -->
+    <div class="chips-section">
+      <div class="form-label">
+        <span>Interactive Quick-Add Symptom Tags</span>
+        <span class="hint">Click to toggle symptoms into your description</span>
+      </div>
+
+      <div class="category-tab-header">
+        <button type="button" class="cat-tab-btn active" data-cat="all">All Categories</button>
+        {% for cat_name in categories.keys() %}
+          <button type="button" class="cat-tab-btn" data-cat="{{ cat_name }}">{{ cat_name }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="chips-cloud">
+        {% for cat_name, sym_list in categories.items() %}
+          <div class="cat-cloud-group" data-cat="{{ cat_name }}" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            {% for s in sym_list %}
+              <button type="button" class="symptom-chip" data-symptom="{{ s }}">
+                <span>＋</span> {{ s|title }}
+              </button>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Severity & Duration Parameters Grid -->
+    <div class="form-row-2" style="margin-top: 20px;">
+      <div class="form-group">
+        <label class="form-label">
+          <span>Symptom Duration</span>
+          <span class="hint">How long have you noticed these?</span>
+        </label>
+        <select name="duration" class="form-control">
+          <option value="1">Less than 24 Hours (Acute)</option>
+          <option value="3" selected>2 to 3 Days</option>
+          <option value="7">4 to 7 Days (Sub-acute)</option>
+          <option value="14">1 to 2 Weeks</option>
+          <option value="30">Over 2 Weeks (Chronic)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <span>Subjective Severity</span>
+          <span class="hint">Patient perceived intensity</span>
+        </label>
+        <select name="severity" class="form-control">
+          <option value="mild">Mild (Noticeable but does not disrupt routine)</option>
+          <option value="moderate" selected>Moderate (Discomfort interfering with work)</option>
+          <option value="severe">Severe (Intense distress / unable to function)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- City Selector for Instant Nearby Hospital & Doctor Recommendation -->
+    <div class="form-group" style="margin-top: 10px;">
+      <label class="form-label">
+        <span>Your Geographic Region</span>
+        <span class="hint">Used to instantly recommend accredited emergency hospitals & doctors</span>
+      </label>
+      <select name="city" class="form-control">
+        <option value="Delhi NCR" selected>Delhi NCR (AIIMS, Apollo, Fortis)</option>
+        <option value="Mumbai">Mumbai (Kokilaben, Asian Heart, Lilavati)</option>
+        <option value="Bangalore">Bangalore (Manipal, Narayana, Apollo)</option>
+        <option value="Chennai">Chennai (Apollo Greams Road, Fortis Malar)</option>
+        <option value="Hyderabad">Hyderabad (KIMS, Yashoda, Apollo Jubilee)</option>
+        <option value="Kolkata">Kolkata (AMRI, Medica, Apollo Gleneagles)</option>
+        <option value="Pune">Pune (Ruby Hall, Sahyadri, Jehangir)</option>
+      </select>
+    </div>
+
+    <!-- Submission CTA -->
+    <button type="submit" id="submitBtn" class="btn btn-primary btn-full" style="padding: 16px; font-size: 16px; margin-top: 24px;">
+      <span>⚡</span> Run NLP Clinical Triage Analysis
+    </button>
+  </form>
+</div>
+{% endblock %}

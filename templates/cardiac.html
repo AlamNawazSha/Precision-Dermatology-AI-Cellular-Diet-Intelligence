@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Cardiovascular Health Center - PulseAI{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="badge-live" style="color: #ef4444; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.3);">
+    <span class="dot-pulse" style="background: #ef4444;"></span> Cardiac Emergency & Preventive Center Active
+  </div>
+  <h1>Cardiovascular Health & Emergency Center</h1>
+  <p>Perform clinical blood pressure staging, acute chest pain triage (Angina vs Musculoskeletal vs Reflux), 10-year ASCVD risk calculation, and access emergency cardiac catheterization hospitals.</p>
+</section>
+
+<!-- Emergency Heart Attack Alert Box -->
+<div class="red-flags-box" style="margin-top: 0; margin-bottom: 28px; background: rgba(239, 68, 68, 0.1); border-left: 6px solid #ef4444;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <h3 style="color: #ef4444; margin-bottom: 4px; font-size: 18px;">🚨 Sudden Chest Discomfort Emergency Protocol</h3>
+      <p style="margin: 0; font-size: 13px; color: var(--text-main);">
+        If you experience crushing central chest pressure radiating to the left arm or jaw with cold sweats, <b>DO NOT WAIT OR DRIVE YOURSELF</b>.
+      </p>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <a href="tel:108" class="btn btn-danger" style="padding: 10px 18px; font-size: 14px;">
+        <span>🚑</span> Call Ambulance (108)
+      </a>
+      <a href="tel:112" class="btn btn-primary" style="padding: 10px 18px; font-size: 14px; background: #ef4444;">
+        <span>🚨</span> Dial 112
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Grid: Blood Pressure Staging & Chest Pain Triage Screener -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-bottom: 32px;">
+
+  <!-- 1. Blood Pressure Staging (AHA/ACC 2017) -->
+  <div class="glass-card">
+    <div class="card-header-bar" style="margin-bottom: 16px; padding-bottom: 12px;">
+      <div class="card-title-icon">
+        <div class="icon-box" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2);">🩺</div>
+        <div>
+          <h3>Blood Pressure Staging (AHA/ACC)</h3>
+          <p class="hint">Enter your resting systolic & diastolic readings</p>
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="/cardiac">
+      <input type="hidden" name="calc_type" value="bp_stage">
+      <div class="controls-grid" style="margin-bottom: 18px;">
+        <div>
+          <label class="form-label">
+            <span>Systolic Pressure</span>
+            <span class="hint">Upper # (mmHg)</span>
+          </label>
+          <input type="number" name="systolic" class="form-control" placeholder="e.g. 132" required value="128">
+        </div>
+        <div>
+          <label class="form-label">
+            <span>Diastolic Pressure</span>
+            <span class="hint">Lower # (mmHg)</span>
+          </label>
+          <input type="number" name="diastolic" class="form-control" placeholder="e.g. 84" required value="82">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">
+        <span>📊</span> Evaluate Blood Pressure Category
+      </button>
+    </form>
+
+    {% if bp %}
+      <div style="margin-top: 20px; padding: 18px; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--card-border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">BP Classification</span>
+          <span class="badge-priority {{ bp.urgency }}">{{ bp.urgency }} Priority</span>
+        </div>
+        <h4 style="font-size: 18px; color: {% if bp.color == 'danger' %}#ef4444{% elif bp.color == 'warning' %}#f59e0b{% else %}#10b981{% endif %}; margin-bottom: 6px;">
+          {{ bp.stage }}
+        </h4>
+        <p style="font-size: 13px; color: var(--text-main); margin-bottom: 10px;">{{ bp.advice }}</p>
+        <div style="font-size: 12px; color: var(--text-muted);">
+          Recorded: <b>{{ bp.systolic }} / {{ bp.diastolic }} mmHg</b>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- 2. Chest Pain Triage Screener (Angina vs Reflux vs Musculoskeletal) -->
+  <div class="glass-card">
+    <div class="card-header-bar" style="margin-bottom: 16px; padding-bottom: 12px;">
+      <div class="card-title-icon">
+        <div class="icon-box" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2);">⚡</div>
+        <div>
+          <h3>Chest Pain Clinical Triage</h3>
+          <p class="hint">Angina vs Reflux vs Musculoskeletal evaluation</p>
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="/cardiac">
+      <input type="hidden" name="calc_type" value="chest_triage">
+
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; margin-bottom: 18px;">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="crushing_pain" value="yes"> Heavy, squeezing, crushing sensation in center of chest
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="radiation_arm_jaw" value="yes"> Pain radiating to left shoulder, arm, neck, or jaw
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="sweating_breathless" value="yes"> Cold sweats (diaphoresis), nausea or breathlessness
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="worse_with_exertion" value="yes"> Discomfort worsens with walking, stairs, or physical exertion
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="burning_after_food" value="yes"> Sour burning sensation coming up esophagus after heavy meals
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" style="background: #ef4444;">
+        <span>🩺</span> Triage Chest Pain Urgency
+      </button>
+    </form>
+
+    {% if chest %}
+      <div style="margin-top: 20px; padding: 18px; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--card-border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Triage Assessment</span>
+          <span class="badge-priority {{ chest.urgency }}">{{ chest.urgency }} Priority</span>
+        </div>
+        <h4 style="font-size: 16px; color: {% if chest.urgency == 'Urgent' %}#ef4444{% elif chest.urgency == 'Moderate' %}#f59e0b{% else %}#10b981{% endif %}; margin-bottom: 6px;">
+          {{ chest.triage }}
+        </h4>
+        <p style="font-size: 13px; color: var(--text-main); margin: 0;">{{ chest.protocol }}</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<!-- 10-Year ASCVD Risk Calculator & Cardiologist Doctors -->
+<div class="glass-card">
+  <div class="card-header-bar">
+    <div class="card-title-icon">
+      <div class="icon-box" style="background: rgba(14, 165, 233, 0.1); color: var(--primary);">📈</div>
+      <div>
+        <h2>10-Year ASCVD Cardiovascular Risk Screener</h2>
+        <p class="hint">Estimates risk of atherosclerotic cardiovascular events over 10 years</p>
+      </div>
+    </div>
+  </div>
+
+  <form method="post" action="/cardiac">
+    <input type="hidden" name="calc_type" value="ascvd_risk">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 18px;">
+      <div>
+        <label class="form-label">Age (Years)</label>
+        <input type="number" name="cardiac_age" class="form-control" value="52" required>
+      </div>
+      <div>
+        <label class="form-label">Total Cholesterol (mg/dL)</label>
+        <input type="number" name="tot_chol" class="form-control" value="210" required>
+      </div>
+      <div>
+        <label class="form-label">HDL Cholesterol (mg/dL)</label>
+        <input type="number" name="hdl" class="form-control" value="44" required>
+      </div>
+      <div>
+        <label class="form-label">Current Smoker</label>
+        <select name="smoker" class="form-control">
+          <option value="no">Non-Smoker</option>
+          <option value="yes">Active Smoker</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Diabetes Diagnosis</label>
+        <select name="diabetes" class="form-control">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">On BP Medication</label>
+        <select name="treated_bp" class="form-control">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="padding: 12px 24px;">Calculate 10-Year Risk Score</button>
+  </form>
+
+  {% if ascvd %}
+    <div style="margin-top: 20px; padding: 18px; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--card-border);">
+      <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">ASCVD Assessment</div>
+      <h3 style="font-size: 20px; color: {% if ascvd.color == 'danger' %}#ef4444{% elif ascvd.color == 'warning' %}#f59e0b{% else %}#10b981{% endif %}; margin-bottom: 6px;">
+        {{ ascvd.category }} (Points: {{ ascvd.score }})
+      </h3>
+      <p style="font-size: 13px; color: var(--text-main); margin: 0;">{{ ascvd.strategy }}</p>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Specialist Cardiologists for Consultation -->
+<div class="glass-card">
+  <div class="card-header-bar">
+    <div>
+      <h2>Consult Specialist Cardiologists</h2>
+      <p class="hint">Book online tele-consultation or in-person clinic visits</p>
+    </div>
+    <a href="/consultancy?specialty=Cardiologist" class="btn btn-secondary" style="font-size: 13px;">View All Doctors</a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+    {% for doc in doctors %}
+      <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 18px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-weight: 700; font-size: 16px; color: var(--text-main);">{{ doc.name }}</div>
+          <div style="font-size: 12px; color: #ef4444; font-weight: 600;">{{ doc.title }}</div>
+          <div style="font-size: 12px; color: var(--text-muted);">{{ doc.hospital }} &bull; {{ doc.experience_years }} yrs exp</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 4px;">₹{{ doc.fee }} &bull; Next Slot: {{ doc.next_slot }}</div>
+        </div>
+        <a href="/consultancy?symptom=chest pain#bookForm" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px; background: #ef4444;">
+          Book Slot
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Nearby Hospitals & Emergency Trauma Finder - PulseAI{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="badge-live" style="color: #ef4444; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.3);">
+    <span class="dot-pulse" style="background: #ef4444;"></span> Live GPS Emergency Healthcare Locator Active
+  </div>
+  <h1>Nearby Hospital & Emergency Trauma Finder</h1>
+  <p>Find accredited multi-specialty hospitals, 24/7 cardiac catheterization units, burn & dermatology clinics, and intensive care centers sorted by real-time proximity to your location.</p>
+</section>
+
+<!-- Location & Filter Bar -->
+<div class="glass-card" style="margin-bottom: 24px; padding: 20px;">
+  <form id="hospitalFilterForm" method="get" action="/hospitals" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <!-- HTML5 Geolocation Auto Detect Button -->
+      <button type="button" id="detectLocBtn" class="btn btn-secondary" onclick="detectUserLocation()" style="font-size: 13px; padding: 9px 14px; border-color: var(--primary); color: var(--primary);">
+        <span>📍</span> Detect My Live GPS Location
+      </button>
+
+      <span style="color: var(--text-muted); font-size: 13px;">or select city:</span>
+      <select name="city" class="form-control" onchange="this.form.submit()" style="width: 170px; padding: 8px 12px; font-size: 13px;">
+        {% for c in cities %}
+          <option value="{{ c }}" {% if selected_city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+
+      <select name="specialty" class="form-control" onchange="this.form.submit()" style="width: 190px; padding: 8px 12px; font-size: 13px;">
+        <option value="all" {% if selected_specialty == 'all' %}selected{% endif %}>All Specialties</option>
+        <option value="cardiac" {% if selected_specialty == 'cardiac' %}selected{% endif %}>❤️ Cardiac & Cath Labs</option>
+        <option value="skin" {% if selected_specialty == 'skin' %}selected{% endif %}>🧴 Skin & Dermatology</option>
+        <option value="thyroid" {% if selected_specialty == 'thyroid' %}selected{% endif %}>🦋 Thyroid & Endocrine</option>
+        <option value="liver" {% if selected_specialty == 'liver' %}selected{% endif %}>🧪 Liver & Hepatology</option>
+        <option value="emergency" {% if selected_specialty == 'emergency' %}selected{% endif %}>🚨 24/7 Emergency Trauma</option>
+      </select>
+    </div>
+
+    <!-- Hidden GPS Coordinates -->
+    <input type="hidden" id="gpsLat" name="lat" value="{{ user_lat or '' }}">
+    <input type="hidden" id="gpsLon" name="lon" value="{{ user_lon or '' }}">
+  </form>
+
+  <div id="locStatusMsg" style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 10px; display: none;"></div>
+</div>
+
+<!-- Hospital Cards Grid -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-bottom: 32px;">
+  {% for h in hospitals %}
+    <div class="glass-card" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; border-left: 5px solid {% if 'cardiac' in h.specialties %}#ef4444{% elif 'skin' in h.specialties %}#ec4899{% else %}var(--primary){% endif %};">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+          <div>
+            <h3 style="font-size: 18px; color: var(--text-main); margin-bottom: 2px;">{{ h.name }}</h3>
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">{{ h.category }}</span>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 18px; font-weight: 800; color: var(--primary);">{{ h.distance_km }} km</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Proximity distance</div>
+          </div>
+        </div>
+
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+          📍 {{ h.address }}
+        </p>
+
+        <!-- Facilities & Highlights -->
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;">
+          <span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+            ICU: {{ h.icu_beds }} Beds
+          </span>
+          <span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.1); color: #10b981;">
+            Rating: ★ {{ h.rating }}
+          </span>
+          {% for spec in h.specialties %}
+            <span style="font-size: 11px; padding: 3px 8px; border-radius: 6px; background: var(--bg-tertiary); color: var(--text-muted);">
+              {{ spec|title }}
+            </span>
+          {% endfor %}
+        </div>
+
+        <ul style="font-size: 12px; color: var(--text-main); padding-left: 18px; margin-bottom: 16px; line-height: 1.5;">
+          {% for hl in h.highlights %}
+            <li>{{ hl }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="padding-top: 14px; border-top: 1px solid var(--card-border); display: flex; gap: 10px;">
+        <a href="tel:{{ h.emergency_phone }}" class="btn btn-danger" style="flex: 1; padding: 9px 12px; font-size: 13px;">
+          <span>📞</span> Emergency: {{ h.emergency_phone }}
+        </a>
+        <a href="{{ h.maps_url }}" target="_blank" class="btn btn-secondary" style="padding: 9px 14px; font-size: 13px;" title="Open in Google Maps">
+          <span>🗺️</span> Navigate
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <div class="glass-card" style="grid-column: 1/-1; text-align: center; padding: 40px;">
+      <h3>No hospitals found in this region</h3>
+      <p style="color: var(--text-muted); margin-top: 6px;">Try switching to another city or specialty filter.</p>
+      <a href="/hospitals" class="btn btn-primary" style="margin-top: 12px;">Reset Filters</a>
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+function detectUserLocation() {
+  const statusMsg = document.getElementById('locStatusMsg');
+  const btn = document.getElementById('detectLocBtn');
+  statusMsg.style.display = 'block';
+  statusMsg.textContent = 'Acquiring GPS satellite coordinates...';
+  btn.style.opacity = '0.6';
+
+  if (!navigator.geolocation) {
+    statusMsg.textContent = 'Geolocation is not supported by your browser. Please select your city manually.';
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      statusMsg.textContent = `📍 GPS Location detected: Lat ${lat.toFixed(4)}, Lon ${lon.toFixed(4)}. Calculating distances...`;
+      document.getElementById('gpsLat').value = lat;
+      document.getElementById('gpsLon').value = lon;
+      document.getElementById('hospitalFilterForm').submit();
+    },
+    (error) => {
+      btn.style.opacity = '1';
+      statusMsg.textContent = 'Unable to retrieve your location (Permission denied or timeout). Showing default city hospitals.';
+    },
+    { timeout: 8000 }
+  );
+}
+</script>
+{% endblock %}

@@ -1775,6 +1775,22 @@ def predict_disease(image_path, model=None, age=28, original_filename=None):
         age_val = 28.0
     age_protocol = get_age_clinical_protocol(code, age_val)
 
+    # OpenCV Morphological ABCD and Heatmap Extraction
+    cv_details = {}
+    try:
+        from computer_vision.image_analysis import analyze_skin_disease
+        with open(image_path, "rb") as f_img:
+            img_raw_bytes = f_img.read()
+        cv_res = analyze_skin_disease(img_raw_bytes, symptom_hint=disease_info["name"])
+        cv_details = {
+            "abcd_criteria": cv_res.get("abcd_criteria", {}),
+            "metrics": cv_res.get("metrics", {}),
+            "annotated_preview_url": cv_res.get("annotated_preview_url", ""),
+            "heatmap_preview_url": cv_res.get("heatmap_preview_url", "")
+        }
+    except Exception as e:
+        cv_details = {"error": str(e)}
+
     return {
         "disease": disease_info["name"],
         "code": disease_info["code"],
@@ -1797,6 +1813,7 @@ def predict_disease(image_path, model=None, age=28, original_filename=None):
         "cultural_diet_plans": all_cultural_plans,
         "default_cultural_plan": all_cultural_plans["india"]["non_veg"],
         "image_metrics": metrics,
+        "cv_analysis": cv_details,
         "top_predictions": [
             {
                 "disease": name,

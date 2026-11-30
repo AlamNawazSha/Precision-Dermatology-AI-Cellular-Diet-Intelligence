@@ -1,0 +1,129 @@
+ID,Timestamp,Analysis Type,Input Symptoms,Detected Symptoms,Prediction,Confidence %,Triage Urgency
+129,2026-11-30 12:04:43,thyroid_lab,"TSH: 7.2 mIU/L, FT4: 0.7, FT3: N/A",TSH 7.2,Primary Hypothyroidism (Overt),94.0,Moderate
+128,2026-11-30 12:04:43,thyroid_screener,"Thyroid Screener: Hypo Score 5, Hyper Score 0",Thyroid clinical screener,Mild / Ambiguous Thyroid Symptom Pattern,65.0,Mild
+127,2026-11-30 12:04:43,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 8),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+126,2026-11-30 12:04:43,cardiac_bp,BP Reading: 130/85 mmHg,"Systolic 130, Diastolic 85",Stage 1 Hypertension,95.0,Moderate
+125,2026-11-30 12:04:43,symptom,dry rash,rash,Eczema / Atopic Dermatitis,72.0,Moderate
+124,2026-11-30 12:04:42,symptom,,None extracted,Insufficient Information,0.0,Mild
+123,2026-11-30 11:56:19,thyroid_lab,"TSH: 8.5 mIU/L, FT4: 0.7, FT3: 2.0",TSH 8.5,Primary Hypothyroidism (Overt),94.0,Moderate
+122,2026-11-30 11:56:19,cardiac_bp,BP Reading: 145/92 mmHg,"Systolic 145, Diastolic 92",Stage 2 Hypertension,95.0,Moderate
+121,2026-11-30 11:56:19,symptom,,None extracted,Insufficient Information,0.0,Mild
+120,2026-11-30 11:42:38,liver,Hepatic Biomarker Panel (Random Forest),"ALT: N/A, AST: N/A, Bilirubin: 2.8",Hepatic Assessment,39.0,Low
+119,2026-11-30 11:42:38,thyroid_lab,"TSH: 8.5 mIU/L, FT4: 0.7, FT3: 2.0",TSH 8.5,Primary Hypothyroidism (Overt),94.0,Moderate
+118,2026-11-30 11:42:38,thyroid_screener,"Thyroid Screener: Hypo Score 8, Hyper Score 0",Thyroid clinical screener,High Suspicion of Hypothyroidism (Underactive Thyroid),85.0,Moderate
+117,2026-11-30 11:42:38,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 8),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+116,2026-11-30 11:42:38,cardiac_bp,BP Reading: 145/92 mmHg,"Systolic 145, Diastolic 92",Stage 2 Hypertension,95.0,Moderate
+115,2026-11-30 11:42:38,symptom,dry skin patches and rash,rash,Eczema / Atopic Dermatitis,72.0,Moderate
+114,2026-11-30 11:42:38,symptom,,None extracted,Insufficient Information,0.0,Mild
+113,2026-11-30 11:41:46,liver,Hepatic Biomarker Panel (Random Forest),"ALT: N/A, AST: N/A, Bilirubin: 2.8",Hepatic Assessment,39.0,Low
+112,2026-11-30 11:41:45,thyroid_lab,"TSH: 8.5 mIU/L, FT4: 0.7, FT3: 2.0",TSH 8.5,Primary Hypothyroidism (Overt),94.0,Moderate
+111,2026-11-30 11:41:45,thyroid_screener,"Thyroid Screener: Hypo Score 8, Hyper Score 0",Thyroid clinical screener,High Suspicion of Hypothyroidism (Underactive Thyroid),85.0,Moderate
+110,2026-11-30 11:41:45,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 8),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+109,2026-11-30 11:41:45,cardiac_bp,BP Reading: 145/92 mmHg,"Systolic 145, Diastolic 92",Stage 2 Hypertension,95.0,Moderate
+108,2026-11-30 11:41:45,symptom,dry skin patches and rash,rash,Eczema / Atopic Dermatitis,72.0,Moderate
+107,2026-11-30 11:41:45,symptom,,None extracted,Insufficient Information,0.0,Mild
+106,2026-11-30 11:41:17,thyroid_lab,"TSH: 8.5 mIU/L, FT4: 0.7, FT3: 2.0",TSH 8.5,Primary Hypothyroidism (Overt),94.0,Moderate
+105,2026-11-30 11:41:17,thyroid_screener,"Thyroid Screener: Hypo Score 8, Hyper Score 0",Thyroid clinical screener,High Suspicion of Hypothyroidism (Underactive Thyroid),85.0,Moderate
+104,2026-11-30 11:41:17,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 8),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+103,2026-11-30 11:41:17,cardiac_bp,BP Reading: 145/92 mmHg,"Systolic 145, Diastolic 92",Stage 2 Hypertension,95.0,Moderate
+102,2026-11-30 11:41:17,symptom,dry skin patches and rash,rash,Eczema / Atopic Dermatitis,72.0,Moderate
+101,2026-11-30 11:41:17,symptom,,None extracted,Insufficient Information,0.0,Mild
+100,2026-11-30 11:40:59,thyroid_lab,"TSH: 8.5 mIU/L, FT4: 0.7, FT3: 2.0",TSH 8.5,Primary Hypothyroidism (Overt),94.0,Moderate
+99,2026-11-30 11:40:39,thyroid_screener,"Thyroid Screener: Hypo Score 8, Hyper Score 0",Thyroid clinical screener,High Suspicion of Hypothyroidism (Underactive Thyroid),85.0,Moderate
+98,2026-11-30 11:40:39,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 8),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+97,2026-11-30 11:40:39,cardiac_bp,BP Reading: 145/92 mmHg,"Systolic 145, Diastolic 92",Stage 2 Hypertension,95.0,Moderate
+96,2026-11-30 11:40:39,symptom,dry skin patches and rash,rash,Eczema / Atopic Dermatitis,72.0,Moderate
+95,2026-11-30 11:40:39,symptom,,None extracted,Insufficient Information,0.0,Mild
+94,2026-11-30 11:40:21,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 8),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+93,2026-11-30 11:39:48,cardiac_bp,BP Reading: 145/92 mmHg,"Systolic 145, Diastolic 92",Stage 2 Hypertension,95.0,Moderate
+92,2026-11-30 11:39:48,symptom,dry skin patches and rash,rash,Eczema / Atopic Dermatitis,72.0,Moderate
+91,2026-11-30 11:39:48,symptom,,None extracted,Insufficient Information,0.0,Mild
+90,2026-11-30 11:16:07,thyroid_lab,"TSH: 7.2 mIU/L, FT4: 0.6, FT3: 2.1",TSH 7.2,Primary Hypothyroidism (Overt),94.0,Moderate
+89,2026-11-30 11:16:07,thyroid_screener,"Thyroid Screener: Hypo Score 8, Hyper Score 0",Thyroid clinical screener,High Suspicion of Hypothyroidism (Underactive Thyroid),85.0,Moderate
+88,2026-11-30 11:16:07,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 11),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+87,2026-11-30 11:16:07,cardiac_bp,BP Reading: 150/95 mmHg,"Systolic 150, Diastolic 95",Stage 2 Hypertension,95.0,Moderate
+86,2026-11-30 11:16:07,liver,Hepatic Biomarker Panel (Random Forest),"ALT: 120, AST: 140, Bilirubin: 3.2",Hepatic Assessment,38.0,Low
+85,2026-11-30 11:16:07,dermatology,Benchmark Specimen: ISIC_0000001.jpg (Age 52),Most common cutaneous malignancy,Basal Cell Carcinoma,90.7,High
+84,2026-11-30 11:16:07,dermatology,Skin Photo: ISIC_0000004.jpg (Notes: Dark irregular mole),"Erythema: 0.072, Roughness: 51823.2",Melanocytic Nevus (Pigmented Mole),86.5,Mild
+83,2026-11-30 11:16:06,symptom,severe chest pain radiating to left jaw,chest pain,Possible Cardiac Concern (Urgent),96.5,Urgent
+82,2026-11-30 11:16:06,symptom,"dry cough, high fever, sore throat, severe fatigue","fever, fatigue, cough, sore throat",Influenza (Flu),92.0,Moderate
+81,2026-11-30 11:15:10,thyroid_lab,"TSH: 7.2 mIU/L, FT4: 0.6, FT3: 2.1",TSH 7.2,Primary Hypothyroidism (Overt),94.0,Moderate
+80,2026-11-30 11:15:10,thyroid_screener,"Thyroid Screener: Hypo Score 8, Hyper Score 0",Thyroid clinical screener,High Suspicion of Hypothyroidism (Underactive Thyroid),85.0,Moderate
+79,2026-11-30 11:15:10,cardiac_chest_pain,Chest Pain Triage: HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA (Score 11),Chest pain clinical questionnaire,HIGH SUSPICION OF ACUTE CORONARY SYNDROME / ANGINA,96.0,Urgent
+78,2026-11-30 11:15:10,cardiac_bp,BP Reading: 150/95 mmHg,"Systolic 150, Diastolic 95",Stage 2 Hypertension,95.0,Moderate
+77,2026-11-30 11:15:10,liver,Hepatic Biomarker Panel (Random Forest),"ALT: 120, AST: 140, Bilirubin: 3.2",Hepatic Assessment,38.0,Low
+76,2026-11-30 11:15:08,dermatology,Benchmark Specimen: ISIC_0000001.jpg (Age 52),Most common cutaneous malignancy,Basal Cell Carcinoma,90.7,High
+75,2026-11-30 11:15:08,dermatology,Skin Photo: ISIC_0000004.jpg (Notes: Dark irregular mole),"Erythema: 0.072, Roughness: 51823.2",Melanocytic Nevus (Pigmented Mole),86.5,Mild
+74,2026-11-30 11:15:08,symptom,severe chest pain radiating to left jaw,chest pain,Possible Cardiac Concern (Urgent),96.5,Urgent
+73,2026-11-30 11:15:08,symptom,"dry cough, high fever, sore throat, severe fatigue","fever, fatigue, cough, sore throat",Influenza (Flu),92.0,Moderate
+72,2026-11-30 11:10:58,dermatology,Benchmark Specimen: ISIC_0000004.jpg (Age 45),Most aggressive and lethal cutaneous cancer,Melanoma,91.1,Critical
+71,2026-11-30 11:10:57,symptom,"I have sharp chest pain, shortness of breath, and left arm numbness","shortness of breath, chest pain, arm pain",Possible Cardiac Concern (Urgent),96.5,Urgent
+70,2026-11-27 12:10:35,symptom,I have a fever,fever,Influenza (Flu),62.0,Moderate
+69,2026-11-27 12:10:35,symptom,I have a fever,fever,Influenza (Flu),62.0,Moderate
+68,2026-11-27 12:10:35,symptom,I have a fever,fever,Influenza (Flu),62.0,Moderate
+67,2026-11-27 11:55:54,symptom,"I, I, I have, I have a, I have a few, I have a few, I have a few work, I have a few work, I have a fever",fever,Influenza (Flu),62.0,Moderate
+66,2026-11-27 11:54:17,thyroid_lab,"TSH: 5.8 mIU/L, FT4: 0.98, FT3: 3.9",TSH 5.8,Subclinical Hypothyroidism,94.0,Moderate
+65,2026-11-27 11:49:56,dermatology,Skin Photo: skin.jpg (Notes: itchy red plaque),"Erythema: 0.169, Roughness: 62.2",Contact Dermatitis / Urticaria (Hives),79.8,Mild
+64,2026-11-27 11:49:56,symptom,severe chest pain and breathlessness,"shortness of breath, chest pain",Possible Cardiac Concern (Urgent),96.5,Urgent
+63,2026-11-27 11:49:38,cardiac_bp,BP Reading: 185/125 mmHg,"Systolic 185, Diastolic 125",HYPERTENSIVE CRISIS (Emergency),95.0,Urgent
+62,2026-11-27 11:49:38,thyroid_lab,"TSH: 6.5 mIU/L, FT4: 0.7, FT3: N/A",TSH 6.5,Primary Hypothyroidism (Overt),94.0,Moderate
+61,2026-11-27 11:49:38,symptom,severe chest pain and breathlessness,"shortness of breath, chest pain",Possible Cardiac Concern (Urgent),96.5,Urgent
+60,2026-11-02 10:50:00,symptom,"issues okay it will be, issues okay it will be not, Information or description about the",,Common Cold,50.0,Mild
+59,2026-11-02 10:49:53,symptom,"If, If you, If you show, If you show if, If you show if, If you show if you, If you show if you, If you show if you exp, If you show if you, If you show if you, If you show if you experiment, If you show if you experiment, If you show if you experiment, If you show if you experiment exp, If you show if you experiment explain, If you show if you experiment explain here, If you show if you experiment explain here, If you show if you experiment explain here nor, If you show if you experiment explain here norm, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally something, If you show if you experiment explain here normally, If you show if you experiment explain here normally information, If you show if you experiment explain here normally, If you show if you experiment explain here normally information or, If you show if you experiment explain here normally information or des, If you show if you experiment explain here normally information or descript, If you show if you experiment explain here normally information or description, If you show if you experiment explain here normally information or description, If you show if you experiment explain here normally information or description, If you show if you experiment explain here normally information or description about, If you show if you experiment explain here normally information or description about, If you show if you experiment explain here normally information or description about the, If you show if you experiment explain here normally information or description about the, is, issues, issues okay, issues okay, issues okay it, issues okay it will, issues okay it will be, issues okay it will be, issues okay it will be, issues okay it will be",,Common Cold,50.0,Mild
+58,2026-11-02 10:49:50,symptom,"If, If you, If you show, If you show if, If you show if, If you show if you, If you show if you, If you show if you exp, If you show if you, If you show if you, If you show if you experiment, If you show if you experiment, If you show if you experiment, If you show if you experiment exp, If you show if you experiment explain, If you show if you experiment explain here, If you show if you experiment explain here, If you show if you experiment explain here nor, If you show if you experiment explain here norm, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally something, If you show if you experiment explain here normally, If you show if you experiment explain here normally information, If you show if you experiment explain here normally, If you show if you experiment explain here normally information or, If you show if you experiment explain here normally information or des, If you show if you experiment explain here normally information or descript, If you show if you experiment explain here normally information or description, If you show if you experiment explain here normally information or description, If you show if you experiment explain here normally information or description, If you show if you experiment explain here normally information or description about, If you show if you experiment explain here normally information or description about, If you show if you experiment explain here normally information or description about the, If you show if you experiment explain here normally information or description about the",,Common Cold,50.0,Mild
+57,2026-11-02 10:49:46,symptom,"If, If you, If you show, If you show if, If you show if, If you show if you, If you show if you, If you show if you exp, If you show if you, If you show if you, If you show if you experiment, If you show if you experiment, If you show if you experiment, If you show if you experiment exp, If you show if you experiment explain, If you show if you experiment explain here, If you show if you experiment explain here, If you show if you experiment explain here nor, If you show if you experiment explain here norm, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally, If you show if you experiment explain here normally something, If you show if you experiment explain here normally",,Common Cold,50.0,Mild
+56,2026-11-02 10:43:16,symptom,"fever, chills","fever, chills",Influenza (Flu),74.0,Moderate
+55,2026-11-02 10:43:04,symptom,"fever, chills","fever, chills",Influenza (Flu),74.0,Moderate
+54,2026-11-02 10:43:02,symptom,fever,fever,Influenza (Flu),62.0,Moderate
+53,2026-11-02 10:40:11,symptom,chest congestion,chest congestion,Respiratory Infection / Bronchitis,62.0,Moderate
+52,2026-10-29 15:19:40,symptom,fever,fever,Influenza (Flu),62.0,Moderate
+51,2026-10-29 15:19:40,symptom,fever,fever,Influenza (Flu),62.0,Moderate
+50,2026-10-28 18:22:15,symptom,"burning sensation after food, acid taste","heartburn, acid reflux",Acid Reflux / GERD,86.0,Mild
+49,2026-10-28 16:30:00,symptom,"high fever, chills, severe muscle aches","fever, fatigue, body pain",Viral Fever,84.0,Moderate
+48,2026-10-28 13:12:30,symptom,red itchy rash on forearms and neck,"rash, itching",Allergic Reaction / Dermatitis,79.5,Mild
+47,2026-10-28 10:05:44,symptom,one sided throbbing headache with nausea,"headache, nausea, dizziness",Migraine / Tension Headache,85.0,Moderate
+46,2026-10-28 08:20:10,symptom,"vomiting, loose stools and abdominal cramps","vomiting, diarrhea, stomach pain",Gastroenteritis (Stomach Infection),90.0,Moderate
+45,2026-10-27 14:40:02,symptom,"runny nose, continuous sneezing, mild headache","runny nose, sneezing, cough",Common Cold,82.0,Mild
+44,2026-10-27 11:15:20,symptom,severe chest pain and breathlessness,"chest pain, shortness of breath",Possible Cardiac Concern (Urgent),95.0,Urgent
+43,2026-10-27 09:30:15,symptom,"fever, cough, body ache, tiredness","fever, cough, body pain, fatigue",Influenza (Flu),88.5,Moderate
+42,2026-10-28 18:22:15,symptom,"burning sensation after food, acid taste","heartburn, acid reflux",Acid Reflux / GERD,86.0,Mild
+41,2026-10-28 16:30:00,symptom,"high fever, chills, severe muscle aches","fever, fatigue, body pain",Viral Fever,84.0,Moderate
+40,2026-10-28 13:12:30,symptom,red itchy rash on forearms and neck,"rash, itching",Allergic Reaction / Dermatitis,79.5,Mild
+39,2026-10-28 10:05:44,symptom,one sided throbbing headache with nausea,"headache, nausea, dizziness",Migraine / Tension Headache,85.0,Moderate
+38,2026-10-28 08:20:10,symptom,"vomiting, loose stools and abdominal cramps","vomiting, diarrhea, stomach pain",Gastroenteritis (Stomach Infection),90.0,Moderate
+37,2026-10-27 14:40:02,symptom,"runny nose, continuous sneezing, mild headache","runny nose, sneezing, cough",Common Cold,82.0,Mild
+36,2026-10-27 11:15:20,symptom,severe chest pain and breathlessness,"chest pain, shortness of breath",Possible Cardiac Concern (Urgent),95.0,Urgent
+35,2026-10-27 09:30:15,symptom,"fever, cough, body ache, tiredness","fever, cough, body pain, fatigue",Influenza (Flu),88.5,Moderate
+34,2026-10-28 18:22:15,symptom,"burning sensation after food, acid taste","heartburn, acid reflux",Acid Reflux / GERD,86.0,Mild
+33,2026-10-28 16:30:00,symptom,"high fever, chills, severe muscle aches","fever, fatigue, body pain",Viral Fever,84.0,Moderate
+32,2026-10-28 13:12:30,symptom,red itchy rash on forearms and neck,"rash, itching",Allergic Reaction / Dermatitis,79.5,Mild
+31,2026-10-28 10:05:44,symptom,one sided throbbing headache with nausea,"headache, nausea, dizziness",Migraine / Tension Headache,85.0,Moderate
+30,2026-10-28 08:20:10,symptom,"vomiting, loose stools and abdominal cramps","vomiting, diarrhea, stomach pain",Gastroenteritis (Stomach Infection),90.0,Moderate
+29,2026-10-27 14:40:02,symptom,"runny nose, continuous sneezing, mild headache","runny nose, sneezing, cough",Common Cold,82.0,Mild
+28,2026-10-27 11:15:20,symptom,severe chest pain and breathlessness,"chest pain, shortness of breath",Possible Cardiac Concern (Urgent),95.0,Urgent
+27,2026-10-27 09:30:15,symptom,"fever, cough, body ache, tiredness","fever, cough, body pain, fatigue",Influenza (Flu),88.5,Moderate
+26,2026-10-28 23:15:15,computer_vision,Medical Scan Image: skin.jpg (720 × 412 px),"Erythema: 384.259, Sharpness: 179.1",High Diagnostic Quality,79.0,Mild
+24,2026-10-28 23:12:17,symptom,"Just, Just, Just pin, Just, Just pin, Just pin, Free, Free work",,Common Cold,50.0,Mild
+23,2026-10-28 23:12:06,symptom,"Just, Just, Just pin, Just, Just pin, Just pin",,Common Cold,50.0,Mild
+22,2026-10-28 23:12:03,symptom,"Just, Just, Just pin, Just, Just pin",,Common Cold,50.0,Mild
+21,2026-10-28 23:12:02,symptom,"Just, Just, Just pin",,Common Cold,50.0,Mild
+20,2026-10-28 23:11:47,symptom,"Sever, Severe, Severe fe, Severe fever, Severe fever, Sever, Severe, Severe fe, Severe fever, Severe fever, Severe fever",fever,Influenza (Flu),62.0,Moderate
+19,2026-10-28 23:11:43,symptom,"Sever, Severe, Severe fe, Severe fever, Severe fever",fever,Influenza (Flu),62.0,Moderate
+18,2026-10-28 23:10:25,symptom,"sneezing, fever, headache, cough, chest pain","fever, headache, cough, sneezing, chest pain",Possible Cardiac Concern (Urgent),96.5,Urgent
+17,2026-10-28 23:10:23,symptom,"sneezing, fever, headache, cough, chest pain","fever, headache, cough, sneezing, chest pain",Possible Cardiac Concern (Urgent),96.5,Urgent
+16,2026-10-28 23:10:20,symptom,"sneezing, fever, headache, cough","fever, headache, cough, sneezing",Influenza (Flu),86.0,Moderate
+15,2026-10-28 23:10:19,symptom,"sneezing, fever, headache","fever, headache, sneezing",Influenza (Flu),74.0,Moderate
+14,2026-10-28 23:10:18,symptom,"sneezing, fever","fever, sneezing",Common Cold,62.0,Mild
+13,2026-10-28 23:10:16,symptom,sneezing,sneezing,Common Cold,62.0,Mild
+12,2026-10-28 23:04:26,symptom,severe chest pain and shortness of breath,"shortness of breath, chest pain",Possible Cardiac Concern (Urgent),96.5,Urgent
+11,2026-10-28 23:02:20,symptom,"fever, fever, chills, fatigue, body pain, sweating, headache","fever, chills, fatigue, body pain, sweating, headache",Viral Fever,92.0,Moderate
+10,2026-10-28 23:02:15,symptom,"fever, fever, chills, fatigue, body pain, sweating, headache","fever, chills, fatigue, body pain, sweating, headache",Viral Fever,92.0,Urgent
+9,2026-10-28 23:02:13,symptom,"fever, fever, chills, fatigue, body pain, sweating","fever, chills, fatigue, body pain, sweating",Viral Fever,92.0,Urgent
+8,2026-10-28 23:02:10,symptom,"fever, fever, chills, fatigue, body pain","fever, chills, fatigue, body pain",Influenza (Flu),92.0,Urgent
+7,2026-10-28 23:02:08,symptom,"fever, fever, chills, fatigue","fever, chills, fatigue",Influenza (Flu),86.0,Urgent
+6,2026-10-28 23:02:07,symptom,"fever, fever, chills","fever, chills",Influenza (Flu),74.0,Urgent
+5,2026-10-28 23:02:05,symptom,fever,fever,Influenza (Flu),62.0,Urgent
+4,2026-10-28 23:02:05,symptom,"fever, fever",fever,Influenza (Flu),62.0,Urgent
+3,2026-10-28 23:00:39,symptom,fever and headache,"fever, headache",Influenza (Flu),74.0,Moderate
+2,2026-10-28 22:41:24,symptom,fever,fever,Flu,65.0,Mild
+1,2026-09-05 12:52:08,symptom,i have fewer,,Insufficient Information,0.0,Mild

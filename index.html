@@ -2882,6 +2882,1374 @@
     color: var(--text-muted);
   }
 
+  /* ==========================================================================
+     MEDAI 360° - REFINED NORDIC CLINICAL LIGHT THEME SYSTEM
+     Human-Crafted, Tactile, High-Contrast Medical Workstation Design
+     ========================================================================== */
+  :root {
+    --bg-dark: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f1f5f9;
+    --surface-1: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #e2e8f0;
+    --border-bright: #cbd5e1;
+    --border-gold: #fde68a;
+
+    --primary: #0284c7;
+    --primary-glow: rgba(2, 132, 199, 0.12);
+    --cyan: #0284c7;
+    --cyan-glow: rgba(2, 132, 199, 0.12);
+    --emerald: #059669;
+    --emerald-glow: rgba(5, 150, 105, 0.12);
+    --amber: #d97706;
+    --gold: #d97706;
+    --orange: #e11d48;
+    --rose: #e11d48;
+    --critical: #dc2626;
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+
+    --human-bg: #f8fafc;
+    --human-card: #ffffff;
+    --human-card-hover: #f8fafc;
+    --human-border: #e2e8f0;
+
+    --skin-accent: #be123c;
+    --skin-accent-light: #fff1f2;
+    --skin-accent-border: #fecdd3;
+    --skin-accent-glow: rgba(190, 18, 60, 0.12);
+
+    --liver-accent: #0f766e;
+    --liver-accent-light: #f0fdfa;
+    --liver-accent-border: #99f6e4;
+    --liver-accent-glow: rgba(15, 118, 110, 0.12);
+
+    --axis-gold: #b45309;
+    --axis-amber: #c2410c;
+
+    --status-ok: #16a34a;
+    --status-warn: #d97706;
+    --status-danger: #dc2626;
+  }
+
+  body {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  body::before {
+    background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.04) 0%, transparent 60%) !important;
+  }
+
+  /* Disable cosmic WebGL background overlays */
+  .ambient-shader-canvas, .shader-canvas {
+    display: none !important;
+  }
+
+  /* ── Ultra-Modern Floating Glassmorphic Clinical Navbar ── */
+  .clinical-header {
+    position: sticky;
+    top: 14px;
+    z-index: 120;
+    max-width: 1440px;
+    margin: 12px auto 20px auto;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow: 
+      0 16px 38px -6px rgba(15, 23, 42, 0.08), 
+      0 4px 14px rgba(15, 23, 42, 0.03), 
+      0 0 0 1px rgba(226, 232, 240, 0.9) !important;
+    padding: 8px 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    flex-wrap: nowrap !important; /* Preserves sleek single-row layout */
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 1120px) {
+    .clinical-header {
+      border-radius: var(--radius-lg);
+      flex-wrap: wrap !important;
+      margin: 8px 12px;
+      padding: 10px 14px !important;
+    }
+  }
+
+  .header-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .header-brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%) !important;
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .header-brand-wrap:hover .header-brand-badge {
+    transform: scale(1.05);
+  }
+
+  .header-brand-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: #0f172a !important;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .header-brand-sub {
+    font-size: 0.68rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: #0284c7 !important;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* ── Center Nav Pills Dock (Smooth Glass Track) ── */
+  .dashboard-nav-pills {
+    display: flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    background: rgba(241, 245, 249, 0.85) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    padding: 4px 6px !important;
+    border-radius: 9999px !important;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    white-space: nowrap !important;
+    flex: 1 1 auto;
+    max-width: fit-content;
+    margin: 0 auto;
+  }
+
+  .dashboard-nav-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dash-nav-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 6px 12px !important;
+    border-radius: 9999px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+  }
+
+  .dash-nav-btn:hover {
+    color: #0f172a !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+
+  .dash-nav-btn.active-overview,
+  .dash-nav-btn.active-skin,
+  .dash-nav-btn.active-liver,
+  .dash-nav-btn.active-axis,
+  .dash-nav-btn.active-library,
+  .dash-nav-btn.active {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    border: 1px solid rgba(203, 213, 225, 0.85) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .nav-pill-badge {
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    padding: 2px 5px !important;
+    border-radius: 10px !important;
+    letter-spacing: 0.3px;
+  }
+
+  .npb-skin {
+    background: #be123c !important;
+    color: #ffffff !important;
+  }
+
+  .npb-liver {
+    background: #0d9488 !important;
+    color: #ffffff !important;
+  }
+
+  /* ── Right Actions Suite ── */
+  .header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0;
+  }
+
+  .mode-indicator {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background: #f0fdf4 !important;
+    border: 1px solid #bbf7d0 !important;
+    color: #166534 !important;
+    padding: 6px 12px !important;
+    border-radius: 9999px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    white-space: nowrap !important;
+  }
+
+  .pulse-dot {
+    width: 7px !important;
+    height: 7px !important;
+    background: #16a34a !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7) !important;
+    animation: pulseDot 2s infinite !important;
+  }
+
+  /* High-Contrast Glass History Button */
+  #btn-toggle-history {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1.5px solid #cbd5e1 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    padding: 7px 14px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+
+  #btn-toggle-history:hover {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* Vibrant Clinical Sapphire New Scan Button */
+  #btn-new-scan {
+    background: linear-gradient(135deg, #0284c7, #0d9488) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    padding: 7px 16px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+
+  #btn-new-scan:hover {
+    background: linear-gradient(135deg, #0369a1, #0f766e) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.38) !important;
+  }
+
+  /* Hero Section */
+  .animated-shader-hero {
+    min-height: 48vh !important;
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 50%, #eff6ff 100%) !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  .shader-hero-content {
+    color: #0f172a !important;
+    pointer-events: auto !important;
+  }
+
+  .shader-trust-badge {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  }
+  .shader-trust-badge .trust-icon { color: #059669 !important; }
+  .shader-trust-badge .trust-text { color: #0f172a !important; font-weight: 600 !important; }
+
+  .shader-h1-line1 {
+    color: #0f172a !important;
+    background: none !important;
+    -webkit-text-fill-color: #0f172a !important;
+    letter-spacing: -0.03em !important;
+    font-weight: 800 !important;
+  }
+
+  .shader-h1-line2 {
+    color: #0284c7 !important;
+    background: none !important;
+    -webkit-text-fill-color: #0284c7 !important;
+    letter-spacing: -0.03em !important;
+    font-weight: 800 !important;
+  }
+
+  .shader-subtitle {
+    color: #475569 !important;
+  }
+
+  .shader-btn-primary {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25) !important;
+  }
+  .shader-btn-primary:hover {
+    background: #0369a1 !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .shader-btn-secondary {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  }
+  .shader-btn-secondary:hover {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  /* Benchmark Samples Ribbon */
+  .benchmark-strip {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  .benchmark-title {
+    color: #0284c7 !important;
+    font-weight: 700 !important;
+  }
+
+  .sample-chip {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  .sample-chip:hover {
+    background: #ffffff !important;
+    border-color: #0284c7 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .sample-chip.active {
+    background: #f0f9ff !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2) !important;
+  }
+
+  .sample-name {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+  }
+
+  .sample-meta {
+    color: #64748b !important;
+  }
+
+  /* Cards, Surfaces & Views */
+  .overview-welcome-card, .card, .portal-card, .kpi-box, .studio-card, .inspection-view, .primary-diagnosis-banner {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04), 0 4px 16px -2px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  .overview-welcome-card::before {
+    background: linear-gradient(90deg, #be123c 0%, #b45309 50%, #0d9488 100%) !important;
+  }
+
+  .overview-welcome-title {
+    color: #0f172a !important;
+  }
+
+  .overview-welcome-desc, .portal-desc, p {
+    color: #475569 !important;
+  }
+
+  .portal-name {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+  }
+
+  .portal-tag {
+    background: #f8fafc !important;
+    color: #475569 !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  .portal-btn {
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  .kpi-label {
+    color: #64748b !important;
+  }
+
+  .kpi-sub {
+    color: #64748b !important;
+  }
+
+  /* Upload & Forms */
+  .upload-card {
+    background: #ffffff !important;
+    border: 2px dashed #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  }
+  .upload-card:hover, .upload-card.drag-over {
+    border-color: #0284c7 !important;
+    background: #f0f9ff !important;
+    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08) !important;
+  }
+
+  .upload-icon-ring {
+    background: #f0f9ff !important;
+    border: 1px solid #bae6fd !important;
+    color: #0284c7 !important;
+  }
+
+  .upload-title { color: #0f172a !important; }
+  .upload-sub { color: #475569 !important; }
+
+  input, select, textarea, .spec-input {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  input:focus, select:focus, textarea:focus, .spec-input:focus {
+    border-color: #0284c7 !important;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
+  }
+
+  /* Tabs & Results */
+  .nav-tabs {
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  .nav-tab {
+    color: #475569 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+  }
+
+  .nav-tab:hover {
+    color: #0f172a !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  .nav-tab.active {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .diag-name {
+    color: #0f172a !important;
+  }
+
+  .diag-latin {
+    color: #64748b !important;
+  }
+
+  .diag-summary {
+    color: #334155 !important;
+  }
+
+  .urgency-alert-box {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+
+  .gauge-bg { stroke: #e2e8f0 !important; }
+  .gauge-value { color: #0f172a !important; }
+  .gauge-caption { color: #64748b !important; }
+
+  .meal-card, .timeline-card, .bio-card, .encyclopedia-card, .calculator-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  }
+  .meal-card:hover, .bio-card:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+  }
+  .meal-title { color: #0f172a !important; }
+  .meal-ingredients { color: #334155 !important; }
+  .meal-action {
+    background: #f0fdf4 !important;
+    color: #065f46 !important;
+    border-left: 3px solid #10b981 !important;
+  }
+
+  .report-sheet {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+  }
+
+  .rx-safety-table th {
+    background: #f8fafc !important;
+    color: #475569 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+  .rx-safety-table td {
+    color: #334155 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+
+  /* ==========================================================================
+     Dribbble-Inspired Dynamic Animated Healthcare Hero Section
+     Modern Clinical Aesthetics, Live ECG Animation, Floating Vitals & Telehealth
+     ========================================================================== */
+  .healthcare-hero-section {
+    position: relative;
+    border-radius: var(--radius-xl);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+    margin-bottom: 2rem;
+    padding: 3rem 2.8rem;
+    overflow: hidden;
+  }
+
+  .healthcare-hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #be123c 0%, #0284c7 40%, #0d9488 75%, #b45309 100%);
+    z-index: 3;
+  }
+
+  /* Ambient Floating Mesh Orbs */
+  .hero-ambient-mesh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    animation: floatMeshOrb 14s ease-in-out infinite alternate;
+  }
+
+  .orb-teal {
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.28) 0%, transparent 70%);
+    top: -80px;
+    right: 15%;
+  }
+
+  .orb-sapphire {
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(2, 132, 199, 0.22) 0%, transparent 70%);
+    bottom: -90px;
+    right: -60px;
+    animation-delay: -5s;
+  }
+
+  .orb-rose {
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.16) 0%, transparent 70%);
+    top: 30%;
+    left: 20%;
+    animation-delay: -9s;
+  }
+
+  .ambient-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.35;
+  }
+
+  @keyframes floatMeshOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(25px, -20px) scale(1.08); }
+    100% { transform: translate(-20px, 25px) scale(0.95); }
+  }
+
+  /* Two-Column Hero Grid */
+  .hero-content-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 2.8rem;
+    align-items: center;
+  }
+
+  @media (max-width: 1080px) {
+    .hero-content-grid {
+      grid-template-columns: 1fr;
+      gap: 2.4rem;
+    }
+    .healthcare-hero-section {
+      padding: 2.2rem 1.6rem;
+    }
+  }
+
+  /* Left Narrative Column */
+  .hero-narrative-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #166534;
+    margin-bottom: 1.2rem;
+    width: fit-content;
+  }
+
+  .live-dot-pulse {
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+    animation: pulseDot 2s infinite;
+  }
+
+  @keyframes pulseDot {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
+
+  .badge-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+
+  .hero-display-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .text-gradient-clinical {
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 55%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline;
+  }
+
+  .hero-lead-text {
+    font-size: 1.05rem;
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 1.8rem;
+    max-width: 580px;
+  }
+
+  /* Interactive Quick-Triage Search Bar */
+  .hero-search-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+    padding: 8px 12px 12px;
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+    margin-bottom: 1.8rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .hero-search-card:focus-within {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12), 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  .hero-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .search-icon {
+    font-size: 18px;
+    color: #64748b;
+    padding-left: 6px;
+  }
+
+  .hero-search-input {
+    flex: 1;
+    border: none !important;
+    background: transparent !important;
+    padding: 10px 6px !important;
+    font-size: 15px !important;
+    color: #0f172a !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .hero-search-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .hero-mic-btn {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    color: #475569;
+  }
+
+  .hero-mic-btn:hover {
+    background: #e0f2fe;
+    color: #0284c7;
+    border-color: #bae6fd;
+  }
+
+  .hero-mic-btn.listening {
+    background: #fee2e2;
+    color: #ef4444;
+    border-color: #fca5a5;
+    animation: pulseDot 1.5s infinite;
+  }
+
+  .hero-search-btn {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .hero-search-btn:hover {
+    background: linear-gradient(135deg, #0369a1, #0f766e);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  }
+
+  .hero-quick-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .quick-tag-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    padding-right: 4px;
+  }
+
+  .hero-tag {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .hero-tag:hover {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    color: #0284c7;
+    transform: translateY(-1px);
+  }
+
+  /* Call To Action Buttons Row */
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #be123c;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(190, 18, 60, 0.22);
+    transition: all 0.22s ease;
+  }
+
+  .hero-btn-primary:hover {
+    background: #9f1239;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(190, 18, 60, 0.32);
+  }
+
+  .hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0d9488;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.22);
+    transition: all 0.22s ease;
+  }
+
+  .hero-btn-secondary:hover {
+    background: #0f766e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.32);
+  }
+
+  .hero-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #0284c7;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+  }
+
+  .hero-btn-ghost:hover {
+    background: #f0f9ff;
+    color: #0369a1;
+  }
+
+  /* Clinician Proof & Accreditation Ribbon */
+  .hero-proof-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .avatar-stack {
+    display: flex;
+    align-items: center;
+  }
+
+  .doc-avatar-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2.5px solid #ffffff;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-left: -10px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+  }
+
+  .doc-avatar-circle:first-child {
+    margin-left: 0;
+  }
+
+  .proof-text {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .proof-stars {
+    color: #f59e0b;
+    font-weight: 700;
+  }
+
+  /* Right Visual Column (Animated Interactive Healthcare Card Showcase) */
+  .hero-visual-col {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-visual-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  /* 1. Central Live ECG Telemetry Monitor Card */
+  .visual-ecg-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: 0 12px 35px -5px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+  }
+
+  .visual-ecg-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .ecg-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .ecg-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ecg-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .ecg-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .ecg-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+  }
+
+  .ecg-live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #16a34a;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .live-dot-mini {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #16a34a;
+    animation: pulseDot 1.5s infinite;
+  }
+
+  /* Oscilloscope Animated Screen */
+  .ecg-oscilloscope-screen {
+    background: #0f172a;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .ecg-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .ecg-svg-canvas {
+    width: 100%;
+    height: 70px;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ecg-path-animated {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: runEcgTrace 3.2s linear infinite;
+  }
+
+  .ecg-trace-glow {
+    filter: drop-shadow(0 0 6px #10b981);
+  }
+
+  @keyframes runEcgTrace {
+    0% { stroke-dashoffset: 600; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  .ecg-vitals-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .vital-stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .vital-num {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+
+  .vital-label {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  /* 2. Floating Card: DermAI 360° Neural Scan */
+  .floating-card-skin {
+    position: absolute;
+    top: -30px;
+    right: -25px;
+    background: #ffffff;
+    border: 1.5px solid #fecdd3;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: 0 10px 25px -4px rgba(190, 18, 60, 0.12);
+    z-index: 3;
+    width: 220px;
+    animation: floatSkinCard 5s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatSkinCard {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(1deg); }
+  }
+
+  .skin-scan-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .skin-scan-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #fff1f2;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #fecdd3;
+    flex-shrink: 0;
+  }
+
+  .skin-thumb-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .laser-scan-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #be123c;
+    box-shadow: 0 0 6px #be123c;
+    animation: laserScanSweep 2.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes laserScanSweep {
+    0% { top: 0%; }
+    100% { top: 95%; }
+  }
+
+  .skin-scan-info {
+    flex: 1;
+  }
+
+  .skin-scan-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: #be123c;
+    text-transform: uppercase;
+  }
+
+  .skin-scan-cond {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .skin-scan-metrics {
+    font-size: 11px;
+    font-weight: 600;
+    color: #16a34a;
+  }
+
+  /* 3. Floating Card: HepatoAI Liver ML Ensemble */
+  .floating-card-liver {
+    position: absolute;
+    bottom: -28px;
+    left: -25px;
+    background: #ffffff;
+    border: 1.5px solid #99f6e4;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: 0 10px 25px -4px rgba(13, 148, 136, 0.12);
+    z-index: 3;
+    width: 215px;
+    animation: floatLiverCard 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatLiverCard {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(10px) rotate(-1.2deg); }
+  }
+
+  .liver-card-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .liver-icon-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    color: #0d9488;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .liver-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f766e;
+    text-transform: uppercase;
+  }
+
+  .liver-card-val {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .liver-card-sub {
+    font-size: 11px;
+    color: #16a34a;
+    font-weight: 600;
+  }
+
+  /* 4. Floating Card: Verified Doctor Telehealth */
+  .floating-card-doc {
+    position: absolute;
+    bottom: 35px;
+    right: -30px;
+    background: #ffffff;
+    border: 1.5px solid #bae6fd;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    box-shadow: 0 10px 25px -4px rgba(2, 132, 199, 0.12);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: floatDocCard 4.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatDocCard {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(6px, -8px); }
+  }
+
+  .doc-thumb-wrap {
+    position: relative;
+  }
+
+  .doc-avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .doc-active-indicator {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #16a34a;
+    border: 2px solid #ffffff;
+  }
+
+  .doc-info-text {
+    font-size: 12px;
+  }
+
+  .doc-name-txt {
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .doc-spec-txt {
+    font-size: 11px;
+    color: #0284c7;
+    font-weight: 600;
+  }
+
+  .doc-book-link {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #0284c7;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .doc-book-link:hover {
+    background: #0369a1;
+  }
+
+  @media (max-width: 640px) {
+    .floating-card-skin, .floating-card-liver, .floating-card-doc {
+      position: static;
+      width: 100%;
+      margin-top: 12px;
+      animation: none;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -2912,6 +4280,24 @@
       🧪 HepatoAI 360°
       <span class="nav-pill-badge npb-liver">LIVER</span>
     </button>
+    <a href="/symptoms" class="dash-nav-btn" style="text-decoration:none;">
+      🩺 Symptoms
+    </a>
+    <a href="/cardiac" class="dash-nav-btn" style="text-decoration:none;">
+      🫀 Cardiac
+    </a>
+    <a href="/thyroid" class="dash-nav-btn" style="text-decoration:none;">
+      🦋 Thyroid
+    </a>
+    <a href="/consultancy" class="dash-nav-btn" style="text-decoration:none;">
+      👨‍⚕️ Doctors
+    </a>
+    <a href="/hospitals" class="dash-nav-btn" style="text-decoration:none;">
+      🏥 Hospitals
+    </a>
+    <a href="/dashboard" class="dash-nav-btn" style="text-decoration:none;">
+      📊 Analytics
+    </a>
     <button type="button" class="dash-nav-btn" id="btn-view-axis" onclick="switchMainView('axis')">
       🔗 Gut–Liver–Skin
     </button>
@@ -2940,16 +4326,174 @@
 <main id="mainContainer">
   
 <div class="main-clinical-view active" id="view-overview">
-  <div class="overview-welcome-card">
-    <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
-      <span class="hero-pill">🩺 Dual Diagnostic Medical Suite</span>
-      <span class="hero-pill" style="border-color:var(--liver-accent-border); color:var(--liver-accent);">Clinical Decision Support</span>
+  <!-- Dribbble-Inspired Dynamic Animated Healthcare Hero Section -->
+  <section class="healthcare-hero-section">
+    <!-- Ambient Floating Mesh Orbs & Grid -->
+    <div class="hero-ambient-mesh">
+      <div class="ambient-orb orb-teal"></div>
+      <div class="ambient-orb orb-sapphire"></div>
+      <div class="ambient-orb orb-rose"></div>
+      <div class="ambient-grid-overlay"></div>
     </div>
-    <h1 class="overview-welcome-title">Good day, Clinician 👋</h1>
-    <p class="overview-welcome-desc">
-      Welcome to <strong>MediAI 360°</strong> — your integrated clinical intelligence environment separating <strong>Cutaneous Lesion Vision AI (DermAI 360°)</strong> and <strong>Hepatic Serum Biomarker Machine Learning (HepatoAI 360°)</strong>, unified by the physiological <strong>Gut-Liver-Skin Axis</strong> and cellular nutritional protocols.
-    </p>
-  </div>
+
+    <div class="hero-content-grid">
+      <!-- Left Narrative Column: Headlines, Interactive Search, & Action Triggers -->
+      <div class="hero-narrative-col">
+        <div class="hero-live-badge">
+          <span class="live-dot-pulse"></span>
+          <span class="badge-text">24/7 Clinical Intelligence Station</span>
+          <span class="badge-tag">ISO-13485 Standard</span>
+        </div>
+
+        <h1 class="hero-display-title">
+          Next-Generation <span class="text-gradient-clinical">Healthcare Intelligence</span> & Clinical Diagnostics
+        </h1>
+
+        <p class="hero-lead-text">
+          An integrated clinical intelligence environment uniting <strong>12-Class Cutaneous Lesion Vision AI (DermAI 360°)</strong>, <strong>Hepatic Serum Biomarker ML (HepatoAI 360°)</strong>, <strong>NLP Symptom Triage</strong>, and direct specialist tele-consultations.
+        </p>
+
+        <!-- Interactive Quick-Triage Search & Voice Dictation Bar -->
+        <div class="hero-search-card">
+          <form onsubmit="handleHeroSearch(event)" class="hero-search-form">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="heroSearchInput" placeholder="Describe symptoms, e.g. 'itchy red scaly rash' or 'chest tightness'..." class="hero-search-input">
+            <button type="button" class="hero-mic-btn" onclick="triggerHeroVoice()" title="Voice Dictation (Click to Speak)">🎙️</button>
+            <button type="submit" class="hero-search-btn">
+              <span>⚡ Analyze Triage</span>
+            </button>
+          </form>
+          <div class="hero-quick-tags">
+            <span class="quick-tag-label">Quick Triage:</span>
+            <button type="button" class="hero-tag" onclick="quickFillHero('Itchy dry scaly patches and erythematous plaques')">🔬 Skin Rash</button>
+            <button type="button" class="hero-tag" onclick="quickFillHero('Crushing central chest pain radiating to left arm and jaw')">🫀 Chest Pain</button>
+            <button type="button" class="hero-tag" onclick="quickFillHero('Elevated ALT/AST enzymes, fatigue, mild jaundice')">🧪 Liver Biomarkers</button>
+            <button type="button" class="hero-tag" onclick="quickFillHero('Chronic fatigue, unexplained weight gain, cold intolerance')">🦋 Thyroid</button>
+          </div>
+        </div>
+
+        <!-- Call-To-Action Button Suite -->
+        <div class="hero-cta-group">
+          <button type="button" class="hero-btn-primary" onclick="switchMainView('skin')">
+            <span>🔬</span> Launch DermAI Vision
+          </button>
+          <button type="button" class="hero-btn-secondary" onclick="switchMainView('liver')">
+            <span>🧪</span> HepatoAI Liver ML
+          </button>
+          <a href="/consultancy" class="hero-btn-ghost">
+            <span>👨‍⚕️</span> Consult Specialists &rarr;
+          </a>
+        </div>
+
+        <!-- Clinician Proof & Accreditation Ribbon -->
+        <div class="hero-proof-bar">
+          <div class="avatar-stack">
+            <div class="doc-avatar-circle" title="Dr. Arvind Soin - Chief Hepatologist">👨‍⚕️</div>
+            <div class="doc-avatar-circle" title="Dr. Rashmi Sarkar - Senior Dermatologist">👩‍⚕️</div>
+            <div class="doc-avatar-circle" title="Dr. Ashok Seth - Interventional Cardiologist">👨‍⚕️</div>
+            <div class="doc-avatar-circle" title="Dr. Anita Ramesh - Clinical Endocrinologist">👩‍⚕️</div>
+          </div>
+          <div class="proof-text">
+            <div><span class="proof-stars">★★★★★ 4.96/5</span> Peer Diagnostic Consensus</div>
+            <div style="font-size:11px; color:#64748b;">10,000+ ISIC Dermoscopy & Hepatic Multi-Center Cohorts</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual Column: Dynamic Animated Medical Showcase -->
+      <div class="hero-visual-col">
+        <div class="hero-visual-stage">
+          
+          <!-- 1. Central Card: Animated Cardiovascular Telemetry Monitor -->
+          <div class="visual-ecg-card">
+            <div class="ecg-card-header">
+              <div class="ecg-title-wrap">
+                <div class="ecg-icon-box">❤️</div>
+                <div>
+                  <div class="ecg-title">Cardiovascular Monitor (Lead II)</div>
+                  <div class="ecg-sub">Live Telemetry Synchronized</div>
+                </div>
+              </div>
+              <div class="ecg-live-chip">
+                <span class="live-dot-mini"></span>
+                <span>LIVE · 72 BPM</span>
+              </div>
+            </div>
+
+            <!-- Oscilloscope Animated Tracing Screen -->
+            <div class="ecg-oscilloscope-screen">
+              <div class="ecg-grid-lines"></div>
+              <svg viewBox="0 0 500 70" preserveAspectRatio="none" class="ecg-svg-canvas">
+                <path d="M 0 35 L 40 35 C 45 35, 48 30, 52 30 C 56 30, 59 35, 64 35 L 80 35 L 84 39 L 92 6 L 100 58 L 106 35 L 125 35 C 132 35, 138 25, 146 25 C 154 25, 160 35, 168 35 L 250 35 C 255 35, 258 30, 262 30 C 266 30, 269 35, 274 35 L 290 35 L 294 39 L 302 6 L 310 58 L 316 35 L 335 35 C 342 35, 348 25, 356 25 C 364 25, 370 35, 378 35 L 500 35" 
+                      fill="none" 
+                      stroke="#10b981" 
+                      stroke-width="2.5" 
+                      stroke-linecap="round" 
+                      stroke-linejoin="round"
+                      class="ecg-path-animated ecg-trace-glow" />
+              </svg>
+            </div>
+
+            <div class="ecg-vitals-row">
+              <div class="vital-stat-box">
+                <div class="vital-num">72 <span style="font-size:11px; font-weight:600; color:#10b981;">BPM</span></div>
+                <div class="vital-label">Normal Sinus</div>
+              </div>
+              <div class="vital-stat-box">
+                <div class="vital-num">118/76</div>
+                <div class="vital-label">BP (Optimal)</div>
+              </div>
+              <div class="vital-stat-box">
+                <div class="vital-num">99%</div>
+                <div class="vital-label">SpO2 Level</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Floating Card (Top Right): DermAI 360° Neural Scan -->
+          <div class="floating-card-skin" onclick="switchMainView('skin')" style="cursor:pointer;" title="Click to view DermAI 360°">
+            <div class="skin-scan-badge">
+              <div class="skin-scan-thumb">
+                <div class="skin-thumb-icon">🔬</div>
+                <div class="laser-scan-bar"></div>
+              </div>
+              <div class="skin-scan-info">
+                <div class="skin-scan-tag">Neural Vision</div>
+                <div class="skin-scan-cond">Eczema (Atopic)</div>
+                <div class="skin-scan-metrics">94.8% Conf. · ABCD OK</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Floating Card (Bottom Left): HepatoAI Liver ML Ensemble -->
+          <div class="floating-card-liver" onclick="switchMainView('liver')" style="cursor:pointer;" title="Click to view HepatoAI 360°">
+            <div class="liver-card-content">
+              <div class="liver-icon-circle">🧪</div>
+              <div>
+                <div class="liver-card-title">HepatoAI ML</div>
+                <div class="liver-card-val">Safety Index 93.5%</div>
+                <div class="liver-card-sub">De Ritis 1.02 · Fibrosis Low</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Floating Card (Bottom Right): Verified Specialist Telehealth -->
+          <div class="floating-card-doc">
+            <div class="doc-thumb-wrap">
+              <div class="doc-avatar-img">👨‍⚕️</div>
+              <div class="doc-active-indicator" title="Available for Consultation"></div>
+            </div>
+            <div class="doc-info-text">
+              <div class="doc-name-txt">Dr. Neerav Goyal</div>
+              <div class="doc-spec-txt">Chief Hepatologist</div>
+            </div>
+            <a href="/consultancy" class="doc-book-link">Book OPD</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="kpi-row">
     <div class="kpi-box">
@@ -3023,6 +4567,114 @@
       <button type="button" class="portal-btn portal-btn-liver">
         Open Liver Pathology Suite →
       </button>
+    </div>
+  </div>
+
+  <!-- Multi-Modal Clinical Health Suites Grid (PulseAI Integration) -->
+  <div style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 0.9rem; flex-wrap:wrap; gap:0.5rem;">
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <span style="font-size:1.4rem;">⚡</span>
+        <div>
+          <div style="font-weight:700; font-size:1.1rem; color:#fff;">Multi-Modal Clinical Health Network (PulseAI)</div>
+          <div style="font-size:0.75rem; color:var(--cyan); font-family:'JetBrains Mono',monospace;">INTELLIGENT TRIAGE, CARDIAC, THYROID, SPECIALIST BOOKING & GPS HOSPITAL LOCATOR</div>
+        </div>
+      </div>
+      <a href="/dashboard" class="btn btn-outline btn-sm" style="text-decoration:none; border-color:var(--cyan); color:var(--cyan);">
+        📊 View Analytics Dashboard →
+      </a>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+      <!-- 1. Symptom Triage -->
+      <a href="/symptoms" class="portal-card" style="margin-bottom:0; text-decoration:none; border-left:4px solid #38bdf8; padding:1.2rem; cursor:pointer;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div class="portal-top">
+          <div class="portal-icon" style="background:rgba(56, 189, 248, 0.15); color:#38bdf8; border:1px solid rgba(56, 189, 248, 0.3);">🩺</div>
+          <div>
+            <div class="portal-name">NLP Symptom Triage</div>
+            <div style="font-size:0.72rem; color:#38bdf8; font-family:'JetBrains Mono',monospace;">VOICE & CHIPS TRIAGE</div>
+          </div>
+        </div>
+        <p class="portal-desc" style="font-size:0.83rem;">
+          Natural language symptom parsing, Web Speech voice dictation, anatomical chips cloud, and emergency triage priority stratification (Red/Amber/Green).
+        </p>
+        <div class="portal-btn" style="background:rgba(56, 189, 248, 0.15); color:#38bdf8; border:1px solid rgba(56, 189, 248, 0.3); text-align:center;">Launch Symptom Triage →</div>
+      </a>
+
+      <!-- 2. Cardiac Suite -->
+      <a href="/cardiac" class="portal-card" style="margin-bottom:0; text-decoration:none; border-left:4px solid #ef4444; padding:1.2rem; cursor:pointer;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div class="portal-top">
+          <div class="portal-icon" style="background:rgba(239, 68, 68, 0.15); color:#ef4444; border:1px solid rgba(239, 68, 68, 0.3);">🫀</div>
+          <div>
+            <div class="portal-name">Cardiac Health Suite</div>
+            <div style="font-size:0.72rem; color:#ef4444; font-family:'JetBrains Mono',monospace;">AHA/ACC 2017 & ASCVD</div>
+          </div>
+        </div>
+        <p class="portal-desc" style="font-size:0.83rem;">
+          AHA/ACC blood pressure staging, Angina vs GERD vs musculoskeletal chest pain screener, 10-year ASCVD risk calculator, and emergency 108 protocol.
+        </p>
+        <div class="portal-btn" style="background:rgba(239, 68, 68, 0.15); color:#ef4444; border:1px solid rgba(239, 68, 68, 0.3); text-align:center;">Open Cardiac Center →</div>
+      </a>
+
+      <!-- 3. Thyroid Suite -->
+      <a href="/thyroid" class="portal-card" style="margin-bottom:0; text-decoration:none; border-left:4px solid #a855f7; padding:1.2rem; cursor:pointer;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div class="portal-top">
+          <div class="portal-icon" style="background:rgba(168, 85, 247, 0.15); color:#a855f7; border:1px solid rgba(168, 85, 247, 0.3);">🦋</div>
+          <div>
+            <div class="portal-name">Thyroid Health Suite</div>
+            <div style="font-size:0.72rem; color:#a855f7; font-family:'JetBrains Mono',monospace;">TSH / FT3 / FT4 LAB</div>
+          </div>
+        </div>
+        <p class="portal-desc" style="font-size:0.83rem;">
+          Differentiates Hypothyroidism vs Hyperthyroidism with clinical symptom screener and automated serum TSH/Free T3/Free T4 blood report evaluation.
+        </p>
+        <div class="portal-btn" style="background:rgba(168, 85, 247, 0.15); color:#a855f7; border:1px solid rgba(168, 85, 247, 0.3); text-align:center;">Open Thyroid Suite →</div>
+      </a>
+
+      <!-- 4. Consult Doctors -->
+      <a href="/consultancy" class="portal-card" style="margin-bottom:0; text-decoration:none; border-left:4px solid #0284c7; padding:1.2rem; cursor:pointer;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div class="portal-top">
+          <div class="portal-icon" style="background:rgba(2, 132, 199, 0.15); color:#0284c7; border:1px solid rgba(2, 132, 199, 0.3);">👨‍⚕️</div>
+          <div>
+            <div class="portal-name">Doctor Appointments</div>
+            <div style="font-size:0.72rem; color:#0284c7; font-family:'JetBrains Mono',monospace;">TELE-HEALTH & CLINIC</div>
+          </div>
+        </div>
+        <p class="portal-desc" style="font-size:0.83rem;">
+          Specialist doctor directory (Cardiology, Dermatology, Hepatology, Endocrinology) with encrypted appointments and unique booking codes (PA-XXXXX).
+        </p>
+        <div class="portal-btn" style="background:rgba(2, 132, 199, 0.15); color:#0284c7; border:1px solid rgba(2, 132, 199, 0.3); text-align:center;">Book Doctor Consult →</div>
+      </a>
+
+      <!-- 5. Nearby Hospitals -->
+      <a href="/hospitals" class="portal-card" style="margin-bottom:0; text-decoration:none; border-left:4px solid #10b981; padding:1.2rem; cursor:pointer;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div class="portal-top">
+          <div class="portal-icon" style="background:rgba(16, 185, 129, 0.15); color:#10b981; border:1px solid rgba(16, 185, 129, 0.3);">🏥</div>
+          <div>
+            <div class="portal-name">Nearby Hospitals</div>
+            <div style="font-size:0.72rem; color:#10b981; font-family:'JetBrains Mono',monospace;">GPS PROXIMITY SORTING</div>
+          </div>
+        </div>
+        <p class="portal-desc" style="font-size:0.83rem;">
+          Live GPS Haversine proximity calculations, 24/7 emergency helplines, ICU bed capacities, and 1-click Google Maps driving navigation.
+        </p>
+        <div class="portal-btn" style="background:rgba(16, 185, 129, 0.15); color:#10b981; border:1px solid rgba(16, 185, 129, 0.3); text-align:center;">Locate Hospitals →</div>
+      </a>
+
+      <!-- 6. Vitals & Emergency -->
+      <a href="/emergency" class="portal-card" style="margin-bottom:0; text-decoration:none; border-left:4px solid #dc2626; padding:1.2rem; cursor:pointer;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+        <div class="portal-top">
+          <div class="portal-icon" style="background:rgba(220, 38, 38, 0.15); color:#dc2626; border:1px solid rgba(220, 38, 38, 0.3);">🚨</div>
+          <div>
+            <div class="portal-name">Emergency & First-Aid</div>
+            <div style="font-size:0.72rem; color:#dc2626; font-family:'JetBrains Mono',monospace;">24/7 HELPLINES & TRIAGE</div>
+          </div>
+        </div>
+        <p class="portal-desc" style="font-size:0.83rem;">
+          1-Click direct emergency calling (108 / 112), acute cardiac arrest protocols, first-aid burn care, severe bleeding management, and vitals screener.
+        </p>
+        <div class="portal-btn" style="background:rgba(220, 38, 38, 0.15); color:#dc2626; border:1px solid rgba(220, 38, 38, 0.3); text-align:center;">Emergency Guide →</div>
+      </a>
     </div>
   </div>
 
@@ -3341,6 +4993,15 @@
 
           <div class="urgency-alert-box" id="diag-advice">
             Urgent triage recommendation will appear here.
+          </div>
+
+          <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="/consultancy?specialty=Dermatologist" class="btn btn-primary btn-sm" id="btn-book-derma" style="text-decoration:none; font-weight:700;">
+              👨‍⚕️ Book Dermatologist Appointment
+            </a>
+            <a href="/hospitals?specialty=skin" class="btn btn-outline btn-sm" style="text-decoration:none;">
+              🏥 Find Nearest Skin Hospital
+            </a>
           </div>
         </div>
 
@@ -4076,6 +5737,14 @@
             <p class="diag-summary" id="liver-stage-desc">
               Hepatic parenchymal architecture and transaminase levels within physiological equilibrium.
             </p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <a href="/consultancy?specialty=Hepatologist" class="btn btn-primary btn-sm" style="text-decoration:none; background:#00d2ff; color:#020307; font-weight:700;">
+                👨‍⚕️ Book Hepatologist Consultation
+              </a>
+              <a href="/hospitals?specialty=liver" class="btn btn-outline btn-sm" style="text-decoration:none;">
+                🏥 Locate Nearest Liver Specialty Hospital
+              </a>
+            </div>
           </div>
           <div class="gauge-wrap">
             <div class="gauge-circle">
@@ -8637,6 +10306,91 @@ function switchMainView(viewId) {
   if (viewId === 'library') {
     populateCombinedLibrary();
   }
+}
+
+/* ── Dribbble Animated Hero Section Interactions ── */
+function handleHeroSearch(event) {
+  if (event) event.preventDefault();
+  const input = document.getElementById('heroSearchInput');
+  if (!input) return;
+  const raw = input.value.trim();
+  const val = raw.toLowerCase();
+  if (!val) {
+    switchMainView('skin');
+    return;
+  }
+  
+  // Semantic clinical routing based on keywords
+  if (val.includes('skin') || val.includes('rash') || val.includes('eczema') || val.includes('acne') || 
+      val.includes('psoriasis') || val.includes('mole') || val.includes('lesion') || val.includes('itch') ||
+      val.includes('plaque') || val.includes('pigment')) {
+    switchMainView('skin');
+    const symptomInput = document.getElementById('symptomNotes');
+    if (symptomInput) { 
+      symptomInput.value = raw; 
+      symptomInput.focus(); 
+      symptomInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  } else if (val.includes('liver') || val.includes('alt') || val.includes('ast') || val.includes('bilirubin') || 
+             val.includes('jaundice') || val.includes('hepatitis') || val.includes('cirrhosis') || val.includes('enzyme')) {
+    switchMainView('liver');
+  } else if (val.includes('cardiac') || val.includes('chest') || val.includes('heart') || val.includes('pressure') || 
+             val.includes('bp') || val.includes('hypertension') || val.includes('angina')) {
+    window.location.href = '/cardiac';
+  } else if (val.includes('thyroid') || val.includes('tsh') || val.includes('goiter') || val.includes('fatigue') || val.includes('t3') || val.includes('t4')) {
+    window.location.href = '/thyroid';
+  } else if (val.includes('doctor') || val.includes('specialist') || val.includes('appointment') || val.includes('booking') || val.includes('consult')) {
+    window.location.href = '/consultancy?symptom=' + encodeURIComponent(raw);
+  } else if (val.includes('hospital') || val.includes('clinic') || val.includes('emergency') || val.includes('trauma')) {
+    window.location.href = '/hospitals';
+  } else {
+    window.location.href = '/symptoms';
+  }
+}
+
+function quickFillHero(text) {
+  const input = document.getElementById('heroSearchInput');
+  if (!input) return;
+  input.value = text;
+  input.focus();
+  input.style.transition = 'background-color 0.3s ease';
+  input.style.backgroundColor = '#f0f9ff';
+  setTimeout(() => { input.style.backgroundColor = 'transparent'; }, 400);
+}
+
+function triggerHeroVoice() {
+  const micBtn = document.querySelector('.hero-mic-btn');
+  const input = document.getElementById('heroSearchInput');
+  if (!input) return;
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert("Voice dictation is supported in Google Chrome, Microsoft Edge, and modern browsers.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.interimResults = true;
+
+  if (micBtn) micBtn.classList.add('listening');
+
+  recognition.onresult = (e) => {
+    const transcript = Array.from(e.results)
+      .map(r => r[0].transcript)
+      .join('');
+    input.value = transcript;
+  };
+
+  recognition.onerror = () => {
+    if (micBtn) micBtn.classList.remove('listening');
+  };
+
+  recognition.onend = () => {
+    if (micBtn) micBtn.classList.remove('listening');
+  };
+
+  recognition.start();
 }
 
 function handleGlobalNewScan() {

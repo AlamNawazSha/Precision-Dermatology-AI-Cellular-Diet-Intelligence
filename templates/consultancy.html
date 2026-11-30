@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Consultation & Specialty Booking - PulseAI{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="badge-live">
+    <span class="dot-pulse"></span> Verified Clinical Specialists & Tele-Health Active
+  </div>
+  <h1>Doctor Consultancy & Appointment Booking</h1>
+  <p>Consult senior medical specialists matching your exact physical symptoms. Book encrypted video consultations or priority in-person appointments at affiliated hospital centers.</p>
+</section>
+
+<!-- Filter & Search Controls -->
+<div class="glass-card" style="margin-bottom: 24px; padding: 20px;">
+  <form method="get" action="/consultancy" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">Specialty:</span>
+      <a href="/consultancy" class="cat-tab-btn {% if selected_specialty == 'all' and not symptom_query %}active{% endif %}">All Doctors</a>
+      <a href="/consultancy?specialty=Cardiologist" class="cat-tab-btn {% if selected_specialty == 'Cardiologist' %}active{% endif %}">Cardiologist</a>
+      <a href="/consultancy?specialty=Dermatologist" class="cat-tab-btn {% if selected_specialty == 'Dermatologist' %}active{% endif %}">Dermatologist</a>
+      <a href="/consultancy?specialty=Endocrinologist" class="cat-tab-btn {% if selected_specialty == 'Endocrinologist' %}active{% endif %}">Endocrinologist / Thyroid</a>
+      <a href="/consultancy?specialty=Hepatologist" class="cat-tab-btn {% if selected_specialty == 'Hepatologist' %}active{% endif %}">Hepatologist / Liver</a>
+      <a href="/consultancy?specialty=Pulmonologist" class="cat-tab-btn {% if selected_specialty == 'Pulmonologist' %}active{% endif %}">Pulmonologist</a>
+      <a href="/consultancy?specialty=Gastroenterologist" class="cat-tab-btn {% if selected_specialty == 'Gastroenterologist' %}active{% endif %}">Gastroenterologist</a>
+      <a href="/consultancy?specialty=General Physician" class="cat-tab-btn {% if selected_specialty == 'General Physician' %}active{% endif %}">General Physician</a>
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <input type="text" name="symptom" class="form-control" placeholder="Search symptom or name..." value="{{ symptom_query }}" style="width: 240px; padding: 8px 14px; font-size: 13px;">
+      <button type="submit" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">Search</button>
+    </div>
+  </form>
+</div>
+
+<!-- Doctors Cards Grid -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; margin-bottom: 36px;">
+  {% for doc in doctors %}
+    <div class="glass-card" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+          <div>
+            <h3 style="font-size: 20px; color: var(--text-main); margin-bottom: 2px;">{{ doc.name }}</h3>
+            <span class="logo-badge" style="background: var(--primary);">{{ doc.specialty }}</span>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 14px; font-weight: 700; color: #f59e0b;">★ {{ doc.rating }}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">{{ doc.reviews_count }} reviews</div>
+          </div>
+        </div>
+
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">
+          <b>{{ doc.title }}</b> &bull; {{ doc.qualifications }}
+        </div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+          🏥 {{ doc.hospital }} ({{ doc.location }})
+        </div>
+
+        <p style="font-size: 13px; color: var(--text-main); line-height: 1.5; margin-bottom: 14px;">
+          {{ doc.bio }}
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+          {% for s in doc.symptoms_handled %}
+            <span class="symptom-chip" style="font-size: 11px; padding: 3px 8px; cursor: default;">
+              {{ s|title }}
+            </span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div style="padding-top: 14px; border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-size: 18px; font-weight: 800; color: var(--primary);">₹{{ doc.fee }}</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Slot: {{ doc.next_slot }}</div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="selectDoctorForBooking('{{ doc.id }}', '{{ doc.name }}', '{{ doc.specialty }}')" style="padding: 10px 18px; font-size: 13px;">
+          Book Consult
+        </button>
+      </div>
+    </div>
+  {% else %}
+    <div class="glass-card" style="grid-column: 1/-1; text-align: center; padding: 40px;">
+      <h3>No specialist doctors found matching your query</h3>
+      <p style="color: var(--text-muted); margin-top: 6px;">Try browsing All Doctors or clearing your symptom filter.</p>
+      <a href="/consultancy" class="btn btn-secondary" style="margin-top: 12px;">Reset Filters</a>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Interactive Appointment Booking Form -->
+<div id="bookForm" class="glass-card">
+  <div class="card-header-bar">
+    <div class="card-title-icon">
+      <div class="icon-box" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">📅</div>
+      <div>
+        <h2>Book Consultation with Specialist</h2>
+        <p class="hint">Confirm appointment schedule and consultation format</p>
+      </div>
+    </div>
+    <a href="/appointments" class="btn btn-secondary" style="font-size: 13px;">View My Appointments</a>
+  </div>
+
+  <form method="post" action="/api/book-appointment">
+    <div class="controls-grid" style="margin-bottom: 16px;">
+      <div>
+        <label class="form-label">Selected Doctor</label>
+        <select id="doctorSelect" name="doctor_id" class="form-control" required>
+          {% for doc in doctors %}
+            <option value="{{ doc.id }}">{{ doc.name }} ({{ doc.specialty }} - {{ doc.hospital }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Consultation Mode</label>
+        <select name="consultation_type" class="form-control">
+          <option value="Video Consultation">Encrypted Video Consultation</option>
+          <option value="In-Person Hospital Visit">In-Person Hospital OPD Visit</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="controls-grid" style="margin-bottom: 16px;">
+      <div>
+        <label class="form-label">Patient Full Name</label>
+        <input type="text" name="patient_name" class="form-control" placeholder="E.g. Ramesh Kumar" required>
+      </div>
+      <div>
+        <label class="form-label">Contact Phone Number</label>
+        <input type="tel" name="patient_phone" class="form-control" placeholder="+91 98765 43210" required>
+      </div>
+    </div>
+
+    <div class="controls-grid" style="margin-bottom: 16px;">
+      <div>
+        <label class="form-label">Patient Email Address</label>
+        <input type="email" name="patient_email" class="form-control" placeholder="ramesh@example.com" required>
+      </div>
+      <div>
+        <label class="form-label">Preferred Date & Time Slot</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" name="appointment_date" class="form-control" value="Tomorrow" required>
+          <select name="appointment_time" class="form-control">
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="11:30 AM">11:30 AM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="04:30 PM">04:30 PM</option>
+            <option value="06:00 PM">06:00 PM</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 20px;">
+      <label class="form-label">
+        <span>Current Symptoms / Medical Reason for Visit</span>
+        <span class="hint">Briefly explain what you're experiencing</span>
+      </label>
+      <textarea name="symptoms" class="form-control" style="min-height: 80px;" placeholder="E.g. Recurrent chest tightness on walking, or severe itching rash on elbows..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-full" style="font-size: 16px; padding: 14px;">
+      <span>✓</span> Confirm Doctor Consultation Appointment
+    </button>
+  </form>
+</div>
+
+<script>
+function selectDoctorForBooking(docId, docName, specialty) {
+  const select = document.getElementById('doctorSelect');
+  if (select) {
+    for (let opt of select.options) {
+      if (opt.value === docId) {
+        opt.selected = true;
+        break;
+      }
+    }
+  }
+  document.getElementById('bookForm').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+{% endblock %}

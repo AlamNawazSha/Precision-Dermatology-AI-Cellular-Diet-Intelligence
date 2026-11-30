@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Booked Medical Consultations - PulseAI{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+  <div>
+    <h1>Scheduled Medical Consultations</h1>
+    <p style="color: var(--text-muted); font-size: 14px;">Your confirmed tele-health and in-person hospital OPD appointments</p>
+  </div>
+  <a href="/consultancy" class="btn btn-primary" style="font-size: 13px; padding: 10px 18px;">
+    <span>➕</span> Book New Consultation
+  </a>
+</div>
+
+<div class="glass-card">
+  {% if appointments %}
+    <div class="table-responsive">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Booking Code</th>
+            <th>Consultant Doctor</th>
+            <th>Specialty & Hospital</th>
+            <th>Patient Details</th>
+            <th>Date & Time</th>
+            <th>Mode</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in appointments %}
+            <tr>
+              <td style="font-weight: 800; color: var(--primary);">{{ appt.appointment_code }}</td>
+              <td>
+                <b>{{ appt.doctor_name }}</b>
+                <div style="font-size: 12px; color: var(--text-muted);">{{ appt.specialty }}</div>
+              </td>
+              <td style="font-size: 13px;">{{ appt.hospital }}</td>
+              <td>
+                <div style="font-weight: 600;">{{ appt.patient_name }}</div>
+                <div style="font-size: 12px; color: var(--text-muted);">{{ appt.patient_phone }}</div>
+              </td>
+              <td>
+                <div style="font-weight: 600;">{{ appt.appointment_date }}</div>
+                <div style="font-size: 12px; color: var(--text-muted);">{{ appt.appointment_time }}</div>
+              </td>
+              <td>
+                <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: rgba(14, 165, 233, 0.1); color: var(--primary);">
+                  {{ appt.consultation_type }}
+                </span>
+              </td>
+              <td>
+                <span class="badge-priority Mild" style="font-size: 11px; padding: 3px 8px;">
+                  {{ appt.status }}
+                </span>
+              </td>
+              <td>
+                <form method="post" action="/api/delete-appointment/{{ appt.id }}" onsubmit="return confirm('Cancel this consultation appointment?')">
+                  <button type="submit" class="btn btn-danger" style="font-size: 11px; padding: 4px 10px;">
+                    Cancel
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div style="text-align: center; padding: 50px 20px;">
+      <div style="font-size: 40px; margin-bottom: 12px;">📅</div>
+      <h3>No Scheduled Consultations Found</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 18px;">
+        Book a tele-health or hospital appointment with our experienced clinical specialists.
+      </p>
+      <a href="/consultancy" class="btn btn-primary">Find a Doctor</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
